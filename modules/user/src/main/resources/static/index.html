@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件上传示例</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #007bff;
+        }
+
+        .upload-area.dragover {
+            border-color: #007bff;
+            background-color: #f8f9fa;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+
+        .upload-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .upload-btn:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            margin: 20px 0;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background-color: #e9ecef;
+            border-radius: 13px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .file-info {
+            margin: 15px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .file-info.show {
+            display: block;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .websocket-status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .websocket-connected {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .websocket-disconnected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📁 文件上传演示</h1>
+
+    <div id="websocketStatus" class="websocket-status websocket-disconnected">
+        WebSocket连接状态: 未连接
+    </div>
+
+    <div class="upload-area" id="uploadArea">
+        <p>点击选择文件或拖拽文件到此处</p>
+        <input type="file" id="fileInput" class="file-input" multiple>
+        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+            选择文件
+        </button>
+    </div>
+
+    <div id="fileInfo" class="file-info">
+        <strong>选中的文件:</strong>
+        <ul id="fileList"></ul>
+    </div>
+
+    <div id="progressContainer" class="progress-container">
+        <strong>上传进度:</strong>
+        <div class="progress-bar">
+            <div id="progressFill" class="progress-fill">0%</div>
+        </div>
+    </div>
+
+    <div style="text-align: center;">
+        <button id="uploadBtn" class="upload-btn" onclick="uploadFiles()" disabled>
+            开始上传
+        </button>
+        <button class="upload-btn" onclick="resetForm()" style="background-color: #6c757d;">
+            重置
+        </button>
+    </div>
+
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    let selectedFiles = [];
+    let websocket = null;
+    let uploadId = generateUploadId();
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeWebSocket();
+        setupDragAndDrop();
+        setupFileInput();
+    });
+
+    // 生成唯一的上传ID
+    function generateUploadId() {
+        return 'upload_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    }
+
+    // 初始化WebSocket连接
+    function initializeWebSocket() {
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${window.location.host}/ws/progress/${uploadId}`;
+
+        try {
+            websocket = new WebSocket(wsUrl);
+
+            websocket.onopen = function(event) {
+                console.log('WebSocket连接已建立');
+                updateWebSocketStatus(true);
+            };
+
+            websocket.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                if (data.uploadId === uploadId) {
+                    updateProgress(data.progress);
+                }
+            };
+
+            websocket.onclose = function(event) {
+                console.log('WebSocket连接已关闭');
+                updateWebSocketStatus(false);
+            };
+
+            websocket.onerror = function(error) {
+                console.error('WebSocket错误:', error);
+                updateWebSocketStatus(false);
+            };
+
+        } catch (error) {
+            console.error('WebSocket初始化失败:', error);
+            updateWebSocketStatus(false);
+        }
+    }
+
+    // 更新WebSocket状态显示
+    function updateWebSocketStatus(connected) {
+        const statusDiv = document.getElementById('websocketStatus');
+        if (connected) {
+            statusDiv.className = 'websocket-status websocket-connected';
+            statusDiv.textContent = 'WebSocket连接状态: 已连接';
+        } else {
+            statusDiv.className = 'websocket-status websocket-disconnected';
+            statusDiv.textContent = 'WebSocket连接状态: 连接失败';
+        }
+    }
+
+    // 设置拖拽功能
+    function setupDragAndDrop() {
+        const uploadArea = document.getElementById('uploadArea');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, preventDefaults, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            uploadArea.addEventListener(eventName, unhighlight, false);
+        });
+
+        uploadArea.addEventListener('drop', handleDrop, false);
+    }
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    function highlight(e) {
+        document.getElementById('uploadArea').classList.add('dragover');
+    }
+
+    function unhighlight(e) {
+        document.getElementById('uploadArea').classList.remove('dragover');
+    }
+
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFiles(files);
+    }
+
+    // 设置文件输入
+    function setupFileInput() {
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            handleFiles(e.target.files);
+        });
+    }
+
+    // 处理选中的文件
+    function handleFiles(files) {
+        selectedFiles = Array.from(files);
+        updateFileInfo();
+        document.getElementById('uploadBtn').disabled = selectedFiles.length === 0;
+    }
+
+    // 更新文件信息显示
+    function updateFileInfo() {
+        const fileInfo = document.getElementById('fileInfo');
+        const fileList = document.getElementById('fileList');
+
+        if (selectedFiles.length > 0) {
+            fileInfo.classList.add('show');
+            fileList.innerHTML = '';
+
+            selectedFiles.forEach((file, index) => {
+                const li = document.createElement('li');
+                li.textContent = `${file.name} (${formatFileSize(file.size)})`;
+                fileList.appendChild(li);
+            });
+        } else {
+            fileInfo.classList.remove('show');
+        }
+    }
+
+    // 格式化文件大小
+    function formatFileSize(bytes) {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+
+    // 上传文件
+    function uploadFiles() {
+        if (selectedFiles.length === 0) {
+            showMessage('请先选择文件', 'error');
+            return;
+        }
+
+        // 重置进度
+        resetProgress();
+
+        // 显示进度条
+        document.getElementById('progressContainer').style.display = 'block';
+
+        // 禁用上传按钮
+        document.getElementById('uploadBtn').disabled = true;
+
+        // 逐个上传文件
+        uploadFileSequentially(0);
+    }
+
+    // 顺序上传文件
+    function uploadFileSequentially(index) {
+        if (index >= selectedFiles.length) {
+            showMessage('所有文件上传完成！', 'success');
+            document.getElementById('uploadBtn').disabled = false;
+            return;
+        }
+
+        const file = selectedFiles[index];
+        const formData = new FormData();
+        formData.append('file', file);
+
+        fetch('/api/upload', {
+            method: 'POST',
+            headers: {
+                'Upload-ID': uploadId
+            },
+            body: formData
+        })
+            .then(response => {
+                if (response.ok) {
+                    return response.text();
+                } else {
+                    throw new Error('上传失败: ' + response.status);
+                }
+            })
+            .then(data => {
+                console.log('文件上传成功:', data);
+                // 继续上传下一个文件
+                setTimeout(() => uploadFileSequentially(index + 1), 500);
+            })
+            .catch(error => {
+                console.error('上传错误:', error);
+                showMessage('上传失败: ' + error.message, 'error');
+                document.getElementById('uploadBtn').disabled = false;
+            });
+    }
+
+    // 更新进度条
+    function updateProgress(progress) {
+        const progressFill = document.getElementById('progressFill');
+        progressFill.style.width = progress + '%';
+        progressFill.textContent = progress + '%';
+    }
+
+    // 重置进度
+    function resetProgress() {
+        updateProgress(0);
+    }
+
+    // 显示消息
+    function showMessage(message, type) {
+        const resultDiv = document.getElementById('result');
+        resultDiv.textContent = message;
+        resultDiv.className = 'result ' + type;
+        resultDiv.style.display = 'block';
+
+        // 3秒后自动隐藏成功消息
+        if (type === 'success') {
+            setTimeout(() => {
+                resultDiv.style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    // 重置表单
+    function resetForm() {
+        selectedFiles = [];
+        document.getElementById('fileInput').value = '';
+        document.getElementById('fileInfo').classList.remove('show');
+        document.getElementById('progressContainer').style.display = 'none';
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('uploadBtn').disabled = true;
+        resetProgress();
+
+        // 重新生成上传ID
+        uploadId = generateUploadId();
+        initializeWebSocket();
+    }
+
+    // 页面卸载时关闭WebSocket
+    window.addEventListener('beforeunload', function() {
+        if (websocket) {
+            websocket.close();
+        }
+    });
+</script>
+</body>
+</html>
