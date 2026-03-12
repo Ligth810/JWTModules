@@ -1,0 +1,138 @@
+server:
+  port: 8085
+  http:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+#    password: root
+    password: 123456
+
+  data:
+    redis:
+      # Redis数据库索引（默认为0）
+      database: 1
+      # Redis服务器地址
+      host: 127.0.0.1
+      # Redis服务器连接端口
+      port: 6379
+      # Redis服务器连接密码（默认为空）
+      password: 123456
+      # 连接超时时间
+      timeout: 10s
+      lettuce:
+        pool:
+          # 连接池最大连接数
+          max-active: 200
+          # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-wait: -1ms
+          # 连接池中的最大空闲连接
+          max-idle: 10
+          # 连接池中的最小空闲连接
+          min-idle: 0
+
+  # 邮件配置
+  mail:
+    default-encoding: utf-8
+    # 协议服务器地址
+    host: smtp.qq.com
+    # SSL端口
+    port: 465
+    # 验证
+    auth: true
+    # 发送协议
+    protocol: smtp
+    # 发送方，遵循RFC-822标准
+    from: 3398000671@qq.com
+    # 发送方的邮箱地址
+    username: 3398000671@qq.com
+    # 授权码 (非邮箱密码)
+    password: rkxkrkqiuexmchie
+    # 启用自定义邮件配置
+    enabled: true
+    # 使用 SSL安全连接
+    ssl-enable: true
+    # STARTTLS安全连接
+    starttls-enable: false
+    # 超时配置
+    timeout: 10000
+    connection-timeout: 10000
+    # SSL相关配置
+    properties:
+      mail:
+        smtp:
+          auth: true
+          ssl:
+            enable: true
+          socketFactory:
+            class: javax.net.ssl.SSLSocketFactory
+            fallback: false
+          port: 465
+        debug: false
+  # HTML模板配置
+  freemarker:
+    cache: false # 缓存配置 开发阶段应该配置为false 因为经常会改
+    suffix: .html # 模版后缀名 默认为ftl
+    charset: UTF-8 # 文件编码
+    template-loader-path: classpath:/templates/  # 存放模板的文件夹，以resource文件夹为相对路径
+
+logging:
+  level:
+    com.example.**.mapper: debug
+  file:
+    path: logs/
+
+# springdoc-openapi项目配置
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  group-configs:
+#    - group: 'default'
+#      paths-to-match: '/**'
+#      packages-to-scan: com.example
+    - group: 'api'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.api
+    - group: 'user'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.user
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用
+  global-config:
+    db-config:
+      id-type: auto  # 主键策略
+      logic-delete-field: deleted  # 逻辑删除字段
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# AES加密配置
+aes:
+  encryption:
+    # 16字节密钥（128位）
+    key: "7H#k9mN!pQrS2tUv"
+    # 16字节IV（初始化向量）
+    iv: "!@#$%^&*()_+=-~`"
+
+python:
+  script-path: "D:/PycharmProjects/modelTraining/Java调用测试/cs.py"
+  interpreter: "python"  # Windows: python, Mac/Linux: python3
+  timeout-seconds: 10
