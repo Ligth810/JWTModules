@@ -1,4 +1,4 @@
-package com.example.auth.pojo.user.Dto;
+package com.example.user.pojo.user.Dto;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;

@@ -3,7 +3,7 @@ package com.example.auth.service;
 import com.example.auth.pojo.user.Dto.PasswordLoginDto;
 import com.example.common.domain.Result;
 
-public interface UserService {
+public interface AuthService {
 
     /**
      * @description 用户登录

@@ -5,23 +5,23 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.mapper.UserMapper;
 import com.example.auth.pojo.user.Do.UserDo;
 import com.example.auth.pojo.user.Dto.PasswordLoginDto;
-import com.example.auth.service.UserService;
+import com.example.auth.service.AuthService;
 import com.example.common.domain.Result;
 import com.example.common.enums.MsgEnum;
 import com.example.common.jwt.JwtUtil;
+import com.example.auth.utils.LoginUtil;
 import jakarta.annotation.Resource;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import com.example.auth.utils.LoginUtil;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
 @Service
 @Transactional
-public class UserServiceImpl implements UserService {
+public class AuthServiceImpl implements AuthService {
 
     @Resource
     private UserMapper userMapper;

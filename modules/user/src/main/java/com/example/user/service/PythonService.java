@@ -1,10 +1,9 @@
-package com.example.auth.service;
+package com.example.user.service;
 
 import com.example.common.processBuilder.PythonConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
-
 import java.io.*;
 
 @Slf4j

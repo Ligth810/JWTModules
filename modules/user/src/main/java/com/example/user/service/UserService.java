@@ -1,11 +1,11 @@
-package com.example.auth.service;
+package com.example.user.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.auth.pojo.user.Do.UserDo;
-import com.example.auth.pojo.user.Dto.RegisterDto;
-import com.example.auth.pojo.user.Dto.UpdatePasswordDto;
 import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
+import com.example.user.pojo.user.Dto.RegisterDto;
+import com.example.user.pojo.user.Dto.UpdatePasswordDto;
 
 public interface UserService {
 

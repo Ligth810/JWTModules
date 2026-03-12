@@ -1,4 +1,4 @@
-package com.example.auth.pojo.ProcessBuilder.dto;
+package com.example.user.pojo.ProcessBuilder.dto;
 
 import lombok.Data;
 

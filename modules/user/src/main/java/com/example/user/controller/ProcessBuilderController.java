@@ -1,12 +1,12 @@
-package com.example.auth.controller;
+package com.example.user.controller;
 
-import com.example.auth.pojo.ProcessBuilder.dto.addDto;
-import com.example.auth.pojo.ProcessBuilder.vo.EnvCheckVo;
-import com.example.auth.pojo.ProcessBuilder.vo.addVo;
-import com.example.auth.service.PythonService;
+import com.example.user.pojo.ProcessBuilder.dto.addDto;
+import com.example.user.pojo.ProcessBuilder.vo.EnvCheckVo;
+import com.example.user.service.PythonService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import com.example.user.pojo.ProcessBuilder.vo.addVo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

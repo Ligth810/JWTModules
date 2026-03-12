@@ -1,4 +1,4 @@
-package com.example.auth.controller;
+package com.example.user.controller;
 
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
@@ -6,9 +6,9 @@ import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.auth.pojo.user.Do.UserDo;
-import com.example.auth.pojo.user.Dto.RegisterDto;
-import com.example.auth.pojo.user.Dto.UpdatePasswordDto;
-import com.example.auth.service.UserService;
+import com.example.user.pojo.user.Dto.RegisterDto;
+import com.example.user.pojo.user.Dto.UpdatePasswordDto;
+import com.example.user.service.UserService;
 import com.example.common.domain.R;
 import com.example.common.domain.Result;
 import com.example.common.file.FileUtils;

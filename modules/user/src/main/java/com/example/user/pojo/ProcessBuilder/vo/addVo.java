@@ -1,4 +1,4 @@
-package com.example.auth.pojo.ProcessBuilder.vo;
+package com.example.user.pojo.ProcessBuilder.vo;
 
 import lombok.Data;
 

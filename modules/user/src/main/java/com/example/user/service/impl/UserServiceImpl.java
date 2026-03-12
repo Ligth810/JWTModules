@@ -1,27 +1,25 @@
-package com.example.auth.service.impl;
+package com.example.user.service.impl;
 
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.auth.mapper.UserMapper;
 import com.example.auth.pojo.user.Do.UserDo;
-import com.example.auth.pojo.user.Dto.RegisterDto;
-import com.example.auth.pojo.user.Dto.UpdatePasswordDto;
-import com.example.auth.utils.LoginUtil;
 import com.example.common.domain.Result;
 import com.example.common.encrypt.AES.AESEncrypt;
 import com.example.common.encrypt.SM4.Sm4Utils;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.utils.ThreadLocalUtil;
-import com.example.auth.service.UserService;
+import com.example.user.pojo.user.Dto.RegisterDto;
+import com.example.user.pojo.user.Dto.UpdatePasswordDto;
+import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-
 import java.util.*;
 
 @Service
@@ -30,9 +28,6 @@ public class UserServiceImpl implements UserService {
 
     @Resource
     private UserMapper userMapper;
-
-    @Resource
-    private LoginUtil loginUtil;
 
     @Resource
     private StringRedisTemplate stringRedisTemplate;

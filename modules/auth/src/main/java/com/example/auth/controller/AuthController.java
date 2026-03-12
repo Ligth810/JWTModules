@@ -1,7 +1,7 @@
 package com.example.auth.controller;
 
 import com.example.auth.pojo.user.Dto.PasswordLoginDto;
-import com.example.auth.service.UserService;
+import com.example.auth.service.AuthService;
 import com.example.common.domain.Result;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/auth")
 @Tag(name = "用户管理接口")
-public class UserController {
+public class AuthController {
 
     @Autowired
-    private UserService userService;
+    private AuthService userService;
 
     @PostMapping("/login")
     @Operation(summary = "用户登录")
