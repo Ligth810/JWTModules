@@ -3,11 +3,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.example</groupId>
-    <artifactId>JWTProject</artifactId>
+    <artifactId>JWTModules</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
-    <name>JWTProject</name>
-    <description>JWTProject</description>
+    <name>JWTModules</name>
+    <description>JWTModules</description>
     <modules>
         <module>api</module>
         <module>common</module>
