@@ -5,7 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication(scanBasePackages = "com.example")
-@MapperScan({"com.example.auth.mapper"})
+@MapperScan({"com.example.**.mapper"})
 public class UserApplication {
 
     public static void main(String[] args) {
