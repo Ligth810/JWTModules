@@ -17,13 +17,12 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         //开放接口
         registry.addInterceptor(loginInterceptor).excludePathPatterns(
-                "/user/login",
+                "/auth/**",
                 "/user/register",
                 "/circleCaptcha/*",
                 "/lineCaptcha/*",
                 "/shearCaptcha/*",
                 "/captcha/**",
-                "/JigsawCaptcha/**",
                 "/swagger-ui.html",
                 "/swagger-ui/**",
                 "/v3/api-docs/**",
@@ -31,11 +30,9 @@ public class WebConfig implements WebMvcConfigurer {
                 "/doc.html",
                 "/swagger-resources/**",
                 "/v2/api-docs/**",
-                "/user/getUserById",
                 "/api/**",
                 "/email/**",
                 "/favicon.ico",
-                "/processBuilder/**",
                 "/index.html");
     }
 }

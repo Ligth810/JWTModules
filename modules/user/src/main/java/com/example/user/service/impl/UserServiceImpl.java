@@ -73,10 +73,8 @@ public class UserServiceImpl implements UserService {
                 return Result.error(MsgEnum.NOLOGIN_ERROR.getMsg());
             }
 
-            Integer userId = (Integer) claims.get("id");
+            String userId = (String) claims.get("id");
             UserDo user = userMapper.selectById(userId);
-            user.setEmail(Sm4Utils.decrypt(user.getEmail()));
-            user.setPhone(AESEncrypt.decrypt(user.getPhone()));
             if (user != null) {
                 // 清除敏感信息
                 user.setPassword(null);

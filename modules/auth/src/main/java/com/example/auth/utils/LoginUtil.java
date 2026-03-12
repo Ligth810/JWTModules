@@ -17,7 +17,7 @@ public class LoginUtil {
     /**
      * 处理登录失败
      */
-    public Result<String> handleFailedLogin(String username, UserDo user) {
+    public Result<String> handleFailedLogin(String username) {
         String failKey = "login:fail:" + username;
         ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
 

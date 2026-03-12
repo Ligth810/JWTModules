@@ -1,5 +1,7 @@
 package com.example.auth.service.impl;
 
+import cn.hutool.captcha.CaptchaUtil;
+import cn.hutool.captcha.LineCaptcha;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.mapper.UserMapper;
@@ -11,11 +13,14 @@ import com.example.common.enums.MsgEnum;
 import com.example.common.jwt.JwtUtil;
 import com.example.auth.utils.LoginUtil;
 import jakarta.annotation.Resource;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
+
+import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
@@ -71,8 +76,11 @@ public class AuthServiceImpl implements AuthService {
             return Result.error("您的账号存在异常，请联系管理员!");
         }
         // 4. 验证密码
-        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-            return loginUtil.handleFailedLogin(dto.getUsername(), user);
+//        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
+//            return loginUtil.handleFailedLogin(dto.getUsername());
+//        }
+        if (!dto.getPassword().equals(user.getPassword())) {
+            return loginUtil.handleFailedLogin(dto.getUsername());
         }
 
         // 5. 密码正确，清除错误计数
@@ -92,5 +100,34 @@ public class AuthServiceImpl implements AuthService {
         user.setLastLoginTime(new Date());
         userMapper.updateById(user);
         return Result.success(MsgEnum.LOGIN_SUCCESS.getMsg(),jwtToken);
+    }
+
+    @Override
+    public void getLineCaptchaStream(HttpServletResponse response) {
+        try {
+            // 生成验证码
+            LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(200, 100);
+            String code = lineCaptcha.getCode();
+            String captchaKey = "captcha_" + UUID.randomUUID();
+
+            // 存储到Redis
+            ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
+            valueOperations.set("captcha:" + captchaKey, code, 5, TimeUnit.MINUTES);
+
+            // 设置响应头
+            response.setContentType("image/png");
+            response.setHeader("Captcha-Key", captchaKey); // 在header中返回key
+            response.setHeader("Access-Control-Expose-Headers", "Captcha-Key"); // 允许前端读取自定义header
+
+            // 直接写入图片流
+            lineCaptcha.write(response.getOutputStream());
+        } catch (Exception e) {
+            e.printStackTrace();
+            try {
+                response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "生成验证码失败");
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
+        }
     }
 }
