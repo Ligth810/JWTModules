@@ -6,8 +6,6 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.auth.mapper.UserMapper;
 import com.example.auth.pojo.user.Do.UserDo;
 import com.example.common.domain.Result;
-import com.example.common.encrypt.AES.AESEncrypt;
-import com.example.common.encrypt.SM4.Sm4Utils;
 import com.example.common.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.utils.ThreadLocalUtil;

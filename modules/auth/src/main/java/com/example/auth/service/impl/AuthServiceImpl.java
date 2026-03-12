@@ -2,7 +2,6 @@ package com.example.auth.service.impl;
 
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.LineCaptcha;
-import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.mapper.UserMapper;
 import com.example.auth.pojo.user.Do.UserDo;
@@ -19,7 +18,6 @@ import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
