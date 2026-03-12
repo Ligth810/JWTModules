@@ -1,7 +1,7 @@
 package com.example.user.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.auth.pojo.user.Do.UserDo;
+import com.example.user.pojo.Do.UserDo;
 import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.user.pojo.user.Dto.RegisterDto;

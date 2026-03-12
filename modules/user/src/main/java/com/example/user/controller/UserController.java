@@ -5,7 +5,7 @@ import cn.hutool.core.date.DateUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.auth.pojo.user.Do.UserDo;
+import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.user.Dto.RegisterDto;
 import com.example.user.pojo.user.Dto.UpdatePasswordDto;
 import com.example.user.service.UserService;

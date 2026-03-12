@@ -1,7 +1,7 @@
 package com.example.auth.controller;
 
 import com.example.api.service.LineCaptchaService;
-import com.example.auth.pojo.user.Dto.PasswordLoginDto;
+import com.example.auth.Dto.PasswordLoginDto;
 import com.example.auth.service.AuthService;
 import com.example.common.domain.Result;
 import io.swagger.v3.oas.annotations.Operation;

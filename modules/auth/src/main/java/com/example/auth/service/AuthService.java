@@ -1,6 +1,6 @@
 package com.example.auth.service;
 
-import com.example.auth.pojo.user.Dto.PasswordLoginDto;
+import com.example.auth.Dto.PasswordLoginDto;
 import com.example.common.domain.Result;
 import jakarta.servlet.http.HttpServletResponse;
 

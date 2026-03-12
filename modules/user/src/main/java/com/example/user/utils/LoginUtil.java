@@ -1,4 +1,4 @@
-package com.example.auth.utils;
+package com.example.user.utils;
 
 import com.example.common.domain.Result;
 import jakarta.annotation.Resource;
