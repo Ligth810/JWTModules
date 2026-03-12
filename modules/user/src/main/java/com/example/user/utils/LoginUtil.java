@@ -1,7 +1,7 @@
-package com.example.user.utils;
+package com.example.auth.utils;
 
+import com.example.auth.pojo.user.Do.UserDo;
 import com.example.common.domain.Result;
-import com.example.user.pojo.user.Do.UserDo;
 import jakarta.annotation.Resource;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;

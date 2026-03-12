@@ -1,19 +1,18 @@
-package com.example.user.controller;
+package com.example.auth.controller;
 
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.DateUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.auth.pojo.user.Do.UserDo;
+import com.example.auth.pojo.user.Dto.RegisterDto;
+import com.example.auth.pojo.user.Dto.UpdatePasswordDto;
+import com.example.auth.service.UserService;
 import com.example.common.domain.R;
 import com.example.common.domain.Result;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
-import com.example.user.pojo.user.Dto.PasswordLoginDto;
-import com.example.user.pojo.user.Dto.RegisterDto;
-import com.example.user.pojo.user.Dto.UpdatePasswordDto;
-import com.example.user.pojo.user.Do.UserDo;
-import com.example.user.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -37,12 +36,6 @@ public class UserController {
     @Operation(summary = "用户注册")
     public Result<String> register(@Valid @RequestBody RegisterDto dto) {
         return userService.register(dto);
-    }
-
-    @PostMapping("/login")
-    @Operation(summary = "用户登录")
-    public Result<String> login(@Valid @RequestBody PasswordLoginDto dto) {
-        return userService.passwordLogin(dto);
     }
 
     @PostMapping("/logout")

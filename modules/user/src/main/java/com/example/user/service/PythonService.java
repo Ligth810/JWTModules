@@ -1,4 +1,4 @@
-package com.example.user.service;
+package com.example.auth.service;
 
 import com.example.common.processBuilder.PythonConfig;
 import lombok.RequiredArgsConstructor;

@@ -1,12 +1,11 @@
-package com.example.user.service;
+package com.example.auth.service;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.auth.pojo.user.Do.UserDo;
+import com.example.auth.pojo.user.Dto.RegisterDto;
+import com.example.auth.pojo.user.Dto.UpdatePasswordDto;
 import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.pojo.user.Do.UserDo;
-import com.example.user.pojo.user.Dto.PasswordLoginDto;
-import com.example.user.pojo.user.Dto.RegisterDto;
-import com.example.user.pojo.user.Dto.UpdatePasswordDto;
 
 public interface UserService {
 
@@ -17,14 +16,6 @@ public interface UserService {
      * @param dto
      */
     Result<String> register(RegisterDto dto);
-
-    /**
-     * @description 用户登录
-     * @author 黄家力
-     * @date 2025/12/29 下午9:15
-     * @param dto
-     */
-    Result<String> passwordLogin(PasswordLoginDto dto);
 
     /**
      * @description 登出

@@ -1,9 +1,9 @@
-package com.example.user.controller;
+package com.example.auth.controller;
 
-import com.example.user.pojo.ProcessBuilder.dto.addDto;
-import com.example.user.pojo.ProcessBuilder.vo.EnvCheckVo;
-import com.example.user.pojo.ProcessBuilder.vo.addVo;
-import com.example.user.service.PythonService;
+import com.example.auth.pojo.ProcessBuilder.dto.addDto;
+import com.example.auth.pojo.ProcessBuilder.vo.EnvCheckVo;
+import com.example.auth.pojo.ProcessBuilder.vo.addVo;
+import com.example.auth.service.PythonService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;

@@ -14,7 +14,7 @@
         <module>system</module>
         <module>modules</module>
         <module>modules/user</module>
-        <module>modules/fjData</module>
+        <module>modules/auth</module>
     </modules>
 
     <!-- 使用 Spring Boot 3.3.x 以兼容 JDK 22 -->
