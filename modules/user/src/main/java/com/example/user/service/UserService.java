@@ -4,8 +4,8 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.user.pojo.Do.UserDo;
 import com.example.common.domain.Result;
 import com.example.common.mybatisPlus.page.PageParam;
-import com.example.user.pojo.user.Dto.RegisterDto;
-import com.example.user.pojo.user.Dto.UpdatePasswordDto;
+import com.example.user.pojo.Dto.user.RegisterDto;
+import com.example.user.pojo.Dto.user.UpdatePasswordDto;
 
 public interface UserService {
 
