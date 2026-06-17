@@ -133,8 +133,3 @@ aes:
     key: "7H#k9mN!pQrS2tUv"
     # 16字节IV（初始化向量）
     iv: "!@#$%^&*()_+=-~`"
-
-python:
-  script-path: "D:/PycharmProjects/modelTraining/Java调用测试/cs.py"
-  interpreter: "python"  # Windows: python, Mac/Linux: python3
-  timeout-seconds: 10
