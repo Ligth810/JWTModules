@@ -5,6 +5,7 @@ import cn.hutool.core.date.DateUtil;
 import com.alibaba.excel.EasyExcel;
 import com.alibaba.excel.support.ExcelTypeEnum;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.common.utils.ip.AddressUtils;
 import com.example.user.pojo.Do.UserDo;
 import com.example.user.pojo.Dto.user.RegisterDto;
 import com.example.user.pojo.Dto.user.UpdatePasswordDto;
@@ -31,6 +32,14 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+    @GetMapping("/test")
+    @Operation(summary = "测试")
+    public String test() {
+        String ip = com.example.common.utils.ServletUtils.getClientIP();
+        String address = AddressUtils.getRealAddressByIP(ip);
+        return "当前IP：" + ip + "，当前地址：" + address;
+    }
 
     @PostMapping("/register")
     @Operation(summary = "用户注册")
