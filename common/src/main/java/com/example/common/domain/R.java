@@ -124,6 +124,10 @@ public class R<T> implements Serializable {
         return restResult(CodeEnum.fail.getCode(),msg,data);
     }
 
+    public static <T> R<T> fail(int code, Object data) {
+        return restResult(code,null,data);
+    }
+
     public static <T> R<T> checkFail() {
         return restResult(CodeEnum.logicCheck.getCode(),CodeEnum.logicCheck.getMsg(),null);
     }
