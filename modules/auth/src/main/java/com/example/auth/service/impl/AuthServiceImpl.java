@@ -13,6 +13,7 @@ import com.example.user.pojo.Do.UserDo;
 import com.example.user.utils.LoginUtil;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletResponse;
+import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
@@ -74,12 +75,12 @@ public class AuthServiceImpl implements AuthService {
             return Result.error("您的账号存在异常，请联系管理员!");
         }
         // 4. 验证密码
-//        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-//            return loginUtil.handleFailedLogin(dto.getUsername());
-//        }
-        if (!dto.getPassword().equals(user.getPassword())) {
+        if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
             return loginUtil.handleFailedLogin(dto.getUsername());
         }
+//        if (!dto.getPassword().equals(user.getPassword())) {
+//            return loginUtil.handleFailedLogin(dto.getUsername());
+//        }
 
         // 5. 密码正确，清除错误计数
         loginUtil.clearLoginFailureCount(dto.getUsername());
