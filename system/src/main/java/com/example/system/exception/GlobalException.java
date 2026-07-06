@@ -24,6 +24,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -141,6 +143,11 @@ public class GlobalException {
         String requestURI = request.getRequestURI();
         log.error("请求地址'{}',发生系统异常.", requestURI, e);
         return R.R(CodeEnum.sysError, MsgEnum.SYSTEM_ERROR);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public <T> R<T> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e) {
+        return R.fail("文件大小不能超过1024MB");
     }
 
     /**
