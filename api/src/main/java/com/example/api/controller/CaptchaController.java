@@ -63,7 +63,7 @@ public class CaptchaController {
 
         // 4. 存储结果到Redis（带60秒过期）
         String captchaKey = "captcha_" + UUID.randomUUID().toString();
-        stringRedisTemplate.opsForValue().set(captchaKey, String.valueOf(result), 5, TimeUnit.MINUTES);
+        stringRedisTemplate.opsForValue().set("captcha:" + captchaKey, String.valueOf(result), 5, TimeUnit.MINUTES);
         // 基础设置
         response.setContentType("image/jpeg");
         response.setHeader("Captcha-Key", captchaKey);
@@ -95,9 +95,9 @@ public class CaptchaController {
         BufferedImage image = producer.createImage(captchaText);
 
         // 5. 存储结果到Redis（5分钟过期）
-        String captchaKey = "multiply_captcha_" + UUID.randomUUID();
+        String captchaKey = "captcha_" + UUID.randomUUID();
         stringRedisTemplate.opsForValue().set(
-                captchaKey,
+                "captcha:" + captchaKey,
                 String.valueOf(result),
                 5,
                 TimeUnit.MINUTES
