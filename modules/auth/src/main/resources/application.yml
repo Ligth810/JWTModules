@@ -161,6 +161,7 @@ knife4j:
 
 # MyBatis-Plus 配置
 mybatis-plus:
+  mapperPackage: com.example.**.mapper
   mapper-locations: classpath:/mapper/**.xml
   configuration:
     map-underscore-to-camel-case: true

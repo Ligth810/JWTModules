@@ -6,7 +6,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.metrics.buffering.BufferingApplicationStartup;
 
 @SpringBootApplication(scanBasePackages = "com.example")
-@MapperScan({"com.example.**.mapper"})
 public class AuthApplication {
 
     public static void main(String[] args) {
