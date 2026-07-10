@@ -17,11 +17,10 @@
         <module>modules/auth</module>
     </modules>
 
-    <!-- 使用 Spring Boot 3.3.x 以兼容 JDK 22 -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.0</version>
+        <version>3.5.7</version>
         <relativePath/>
     </parent>
 
