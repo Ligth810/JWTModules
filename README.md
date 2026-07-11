@@ -117,7 +117,7 @@ JWTModules/                      # 根工程（Parent POM）
 
 ### 5️⃣ modules/auth — 认证模块（启动模块）
 
-`com.example.auth.*` 是项目的启动入口，包含：
+`com.example.*` 是项目的启动入口，包含：
 
 | 文件 | 说明 |
 |------|------|
@@ -167,7 +167,7 @@ cd JWTModules
 # 2. 全模块打包
 mvn clean install
 
-# 3. 启动 auth 模块（启动类：com.example.auth.AuthApplication）
+# 3. 启动 auth 模块（启动类：com.example.AuthApplication）
 cd modules/auth
 mvn spring-boot:run
 

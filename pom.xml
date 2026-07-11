@@ -14,7 +14,7 @@
         <module>system</module>
         <module>modules</module>
         <module>modules/user</module>
-        <module>modules/auth</module>
+        <module>auth</module>
     </modules>
 
     <parent>
