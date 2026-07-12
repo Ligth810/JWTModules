@@ -233,7 +233,8 @@ public class RedisUtils {
      */
     public static <T> long getTimeToLive(final String key) {
         RBucket<T> rBucket = CLIENT.getBucket(key);
-        return rBucket.remainTimeToLive();
+        long ttl = rBucket.remainTimeToLive();
+        return ttl > 0 ? ttl / 1000 : ttl;
     }
 
     /**

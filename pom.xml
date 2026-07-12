@@ -42,7 +42,6 @@
         <knife4j-version>4.4.0</knife4j-version>
         <anji-version>1.4.0</anji-version>
         <kaptcha-version>2.3.2</kaptcha-version>
-        <python-version>1.0.0</python-version>
         <easyexcel.version>3.3.4</easyexcel.version>
     </properties>
     <dependencies>
@@ -98,12 +97,6 @@
             <artifactId>commons-fileupload</artifactId>
             <version>${upload-version}</version>
         </dependency>
-        <!-- Redis -->
-        <!--<dependency>-->
-        <!--    <groupId>org.springframework.boot</groupId>-->
-        <!--    <artifactId>spring-boot-starter-data-redis</artifactId>-->
-        <!--</dependency>-->
-
         <!--redisson-->
         <dependency>
             <groupId>org.redisson</groupId>
