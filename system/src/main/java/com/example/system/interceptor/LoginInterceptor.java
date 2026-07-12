@@ -1,23 +1,18 @@
 package com.example.system.interceptor;
 
-import com.example.common.domain.Result;
+import com.example.common.domain.R;
 import com.example.common.jwt.JwtUtil;
+import com.example.common.redis.utils.RedisUtils;
 import com.example.common.utils.ThreadLocalUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import java.util.Map;
 
 @Component
 public class LoginInterceptor implements HandlerInterceptor {
-
-    @Autowired
-    private StringRedisTemplate stringRedisTemplate;
 
     private static final ObjectMapper mapper = new ObjectMapper();
 
@@ -31,7 +26,7 @@ public class LoginInterceptor implements HandlerInterceptor {
             response.setStatus(401);
             response.setContentType("application/json;charset=UTF-8");
 
-            Result<Object> result = Result.error("您尚未登录，无法访问资源！");
+            R<Object> result = R.fail("您尚未登录，无法访问资源！");
             response.getWriter().write(mapper.writeValueAsString(result));
             return false;
         }
@@ -39,15 +34,14 @@ public class LoginInterceptor implements HandlerInterceptor {
         //验证token
         try {
             //从redis中获取相同的token
-            ValueOperations<String, String> operations = stringRedisTemplate.opsForValue();
-            String redisToken = operations.get(token);
+            String redisToken = RedisUtils.getCacheObject(token);
 
             if (redisToken == null) {
                 //token失效
                 response.setStatus(401);
                 response.setContentType("application/json;charset=UTF-8");
 
-                Result<Object> result = Result.error("登录已过期，请重新登录");
+                R<Object> result = R.fail("登录已过期，请重新登录");
                 response.getWriter().write(mapper.writeValueAsString(result));
                 return false;
             }
@@ -63,7 +57,7 @@ public class LoginInterceptor implements HandlerInterceptor {
             response.setStatus(401);
             response.setContentType("application/json;charset=UTF-8");
 
-            Result<Object> result = Result.error("无效的令牌，请重新登录");
+            R<Object> result = R.fail("无效的令牌，请重新登录");
             response.getWriter().write(mapper.writeValueAsString(result));
             return false;
         }

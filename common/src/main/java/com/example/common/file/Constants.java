@@ -75,6 +75,21 @@ public interface Constants {
     long CAPTCHA_EXPIRATION = 3;
 
     /**
+     * 验证码发送间隔时间（分钟）
+     */
+    long CAPTCHA_SMSSENDINTERVAL = 1;
+
+    /**
+     * 多次登陆失败锁定时间（分钟）
+     */
+    long LOGINFAIL_LOCKTIME = 15;
+
+    /**
+     * 登陆失败key过期时间（小时）
+     */
+    long LOGINFAIL_EXPIRATION = 24;
+
+    /**
      * 防重提交 redis key
      */
     String REPEAT_SUBMIT_KEY = "repeat_submit:";
