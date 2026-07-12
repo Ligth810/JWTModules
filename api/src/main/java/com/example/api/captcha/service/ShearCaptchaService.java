@@ -1,6 +1,6 @@
-package com.example.api.service;
+package com.example.api.captcha.service;
 
-import com.example.common.domain.Result;
+import com.example.common.domain.R;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Map;
 
@@ -11,7 +11,7 @@ public interface ShearCaptchaService {
     *@author 黄家力
     *@date 2025/12/30 11:15
     */
-    Result<Map<String, String>> getShearCaptchaBase64();
+    R<Map<String, String>> getShearCaptchaBase64();
 
     /**
     *@Description 生成扭曲干扰验证码（图片流方式）

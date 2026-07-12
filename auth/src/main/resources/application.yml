@@ -180,3 +180,15 @@ aes:
     key: "7H#k9mN!pQrS2tUv"
     # 16字节IV（初始化向量）
     iv: "!@#$%^&*()_+=-~`"
+
+captcha:
+  # 是否启用验证码校验
+  enable: true
+  # 验证码类型 math 数组计算 char 字符验证
+  type: math
+  # line 线段干扰 circle 圆圈干扰 shear 扭曲干扰
+  category: line
+  # 数字验证码位数
+  numberLength: 1
+  # 字符验证码长度
+  charLength: 4
