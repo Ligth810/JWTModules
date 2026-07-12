@@ -1,39 +1,37 @@
 package com.example.user.utils;
 
-import com.example.common.domain.Result;
-import jakarta.annotation.Resource;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
+import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
+import com.example.common.file.Constants;
+import com.example.common.redis.utils.RedisUtils;
 import org.springframework.stereotype.Component;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 @Component
 public class LoginUtil {
 
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
-
     /**
      * 处理登录失败
      */
-    public Result<String> handleFailedLogin(String username) {
-        String failKey = "login:fail:" + username;
-        ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
+    public R<String> handleFailedLogin(String username) {
+        String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
 
         // 获取当前失败次数
-        String failCountStr = valueOperations.get(failKey);
-        int failCount = failCountStr == null ? 0 : Integer.parseInt(failCountStr);
+        Integer failCount = RedisUtils.getCacheObject(failKey);
+        if (failCount == null) {
+            failCount = 0;
+        }
 
         // 失败次数加1
         failCount++;
-        valueOperations.set(failKey, String.valueOf(failCount), 24, TimeUnit.HOURS);
+        RedisUtils.setCacheObject(failKey, failCount, Duration.ofHours(Constants.LOGINFAIL_EXPIRATION));
 
         // 如果失败次数达到5次，锁定账号
         if (failCount >= 5) {
-            String lockKey = "login:lock:" + username;
+            String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
             // 锁定15分钟
-            valueOperations.set(lockKey, "locked", 15, TimeUnit.MINUTES);
-            return Result.error("密码错误次数过多，账号已被锁定15分钟");
+            RedisUtils.setCacheObject(lockKey, "locked", Duration.ofMinutes(Constants.LOGINFAIL_LOCKTIME));
+            return R.fail("密码错误次数过多，账号已被锁定15分钟");
         }
 
         // 返回剩余尝试次数
@@ -44,18 +42,17 @@ public class LoginUtil {
         } else {
             errorMsg += "，账号已被锁定";
         }
-        return Result.error(errorMsg);
+        return R.fail(errorMsg);
     }
 
     /**
      * 清除登录失败计数
      */
     public void clearLoginFailureCount(String username) {
-        String failKey = "login:fail:" + username;
-        stringRedisTemplate.delete(failKey);
-
+        String failKey = KeysEnum.LOGIN_FAIL_KEY.getKey() + username;
+        RedisUtils.deleteObject(failKey);
         // 同时清除锁定状态（如果存在）
-        String lockKey = "login:lock:" + username;
-        stringRedisTemplate.delete(lockKey);
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + username;
+        RedisUtils.deleteObject(lockKey);
     }
 }

@@ -11,7 +11,6 @@ import com.example.user.pojo.Dto.user.RegisterDto;
 import com.example.user.pojo.Dto.user.UpdatePasswordDto;
 import com.example.user.service.UserService;
 import com.example.common.domain.R;
-import com.example.common.domain.Result;
 import com.example.common.file.FileUtils;
 import com.example.common.file.ServletUtils;
 import io.swagger.v3.oas.annotations.Operation;
@@ -43,25 +42,25 @@ public class UserController {
 
     @PostMapping("/register")
     @Operation(summary = "用户注册")
-    public Result<String> register(@Valid @RequestBody RegisterDto dto) {
+    public R<String> register(@Valid @RequestBody RegisterDto dto) {
         return userService.register(dto);
     }
 
     @PostMapping("/logout")
     @Operation(summary = "用户登出")
-    public Result<String> logout(@RequestHeader("Authorization") String token) {
+    public R<String> logout(@RequestHeader("Authorization") String token) {
         return userService.logout(token);
     }
 
     @PostMapping("/info")
     @Operation(summary = "获取用户信息")
-    public Result<UserDo> getUserInfo() {
+    public R<UserDo> getUserInfo() {
         return userService.getUserInfo();
     }
 
     @PostMapping("/updatePassword")
     @Operation(summary = "更新用户密码")
-    public Result<String> updatePassword(UpdatePasswordDto dto, @RequestHeader("Authorization") String token) {
+    public R<String> updatePassword(UpdatePasswordDto dto, @RequestHeader("Authorization") String token) {
         return userService.updatePassword(dto, token);
     }
 
