@@ -1,6 +1,6 @@
-package com.example.api.controller;
+package com.example.api.captcha.controller;
 
-import com.example.api.service.CircleCaptchaService;
+import com.example.api.captcha.service.CircleCaptchaService;
 import com.example.common.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/circleCaptcha")
@@ -20,7 +21,7 @@ public class CircleCaptchaController {
 
     @PostMapping("/base64")
     @Operation(summary = "获取圆圈验证码(base64编码)")
-    public R getCircleCaptchaBase64() {
+    public R<Map<String, String>> getCircleCaptchaBase64() {
         return circleCaptchaService.getCircleCaptchaBase64();
     }
 
