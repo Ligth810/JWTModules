@@ -1,9 +1,9 @@
-package com.example.api.service.impl;
+package com.example.api.email.service.impl;
 
 import com.example.common.email.Dto.sendHtmlDto;
 import com.example.common.email.Dto.sendSimpleMailDto;
 import com.example.common.email.utils.MailUtils;
-import com.example.api.service.EmailService;
+import com.example.api.email.service.EmailService;
 import jakarta.mail.MessagingException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

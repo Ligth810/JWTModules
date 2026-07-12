@@ -1,9 +1,7 @@
-package com.example.api.controller;
+package com.example.api.captcha.controller;
 
-import java.util.Map;
-
-import com.example.api.service.LineCaptchaService;
-import com.example.common.domain.Result;
+import com.example.api.captcha.service.LineCaptchaService;
+import com.example.common.domain.R;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -11,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/lineCaptcha")
@@ -22,7 +21,7 @@ public class LineCaptchaController {
 
     @PostMapping("/base64")
     @Operation(summary = "获取线段干扰验证码（Base64编码方式）")
-    public Result<Map<String, String>> getLineCaptchaBase64() {
+    public R<Map<String, String>> getLineCaptchaBase64() {
         return lineCaptchaService.getLineCaptchaBase64();
     }
 

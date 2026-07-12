@@ -1,49 +1,45 @@
-package com.example.api.service.impl;
+package com.example.api.captcha.service.impl;
 
 import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.LineCaptcha;
-import com.example.api.service.LineCaptchaService;
-import com.example.common.domain.Result;
-import jakarta.annotation.Resource;
+import com.example.api.captcha.service.LineCaptchaService;
+import com.example.common.domain.R;
+import com.example.common.file.Constants;
+import com.example.common.redis.utils.RedisUtils;
 import jakarta.servlet.http.HttpServletResponse;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.stereotype.Service;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.TimeUnit;
 
 @Service
 public class LineCaptchaServiceImpl implements LineCaptchaService {
 
-    @Resource
-    private StringRedisTemplate stringRedisTemplate;
-
     @Override
-    public Result<Map<String, String>> getLineCaptchaBase64() {
+    public R<Map<String, String>> getLineCaptchaBase64() {
         try {
             // 生成线段干扰的验证码
             LineCaptcha lineCaptcha = CaptchaUtil.createLineCaptcha(200, 100);
             String code = lineCaptcha.getCode();
             String captchaKey = "captcha_" + UUID.randomUUID(); // 生成唯一的key
 
-            // 将验证码存储到Redis中，设置过期时间为5分钟
-            ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
-            valueOperations.set("captcha:" + captchaKey, code, 5, TimeUnit.MINUTES);
+            // 存储到Redis，2分钟过期
+            RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
 
             // 准备返回数据
             Map<String, String> result = new HashMap<>();
             result.put("captchaKey", captchaKey);
             result.put("captchaImage", lineCaptcha.getImageBase64()); // 获取base64编码的图片
 
-            return Result.success(result);
+            return R.ok(result);
         } catch (Exception e) {
             e.printStackTrace();
-            return Result.error("生成验证码失败");
+            return R.fail("生成验证码失败");
         }
     }
+
     @Override
     public void getLineCaptchaStream(HttpServletResponse response) {
         try {
@@ -52,9 +48,8 @@ public class LineCaptchaServiceImpl implements LineCaptchaService {
             String code = lineCaptcha.getCode();
             String captchaKey = "captcha_" + UUID.randomUUID();
 
-            // 存储到Redis
-            ValueOperations<String, String> valueOperations = stringRedisTemplate.opsForValue();
-            valueOperations.set("captcha:" + captchaKey, code, 5, TimeUnit.MINUTES);
+            // 存储到Redis，2分钟过期
+            RedisUtils.setCacheObject("captcha:" + captchaKey, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
 
             // 设置响应头
             response.setContentType("image/png");

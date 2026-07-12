@@ -1,4 +1,4 @@
-package com.example.api.controller;
+package com.example.api.upload.controller;
 
 import com.example.common.upload.UploadProgressHandler;
 import io.swagger.v3.oas.annotations.Operation;

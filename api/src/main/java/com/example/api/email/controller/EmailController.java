@@ -1,8 +1,8 @@
-package com.example.api.controller;
+package com.example.api.email.controller;
 
-import com.example.api.service.EmailCodeService;
-import com.example.api.service.EmailService;
-import com.example.common.domain.Result;
+import com.example.api.email.service.EmailCodeService;
+import com.example.api.email.service.EmailService;
+import com.example.common.domain.R;
 import com.example.common.email.Dto.SendEmailCodeDto;
 import com.example.common.email.Dto.sendHtmlDto;
 import com.example.common.email.Dto.sendSimpleMailDto;
@@ -36,21 +36,21 @@ public class EmailController {
 
     @PostMapping("/sendSimple")
     @Operation(summary = "发送简单邮件", description = "发送一个简单的文本邮件")
-    public Result<String> sendSimpleMail(@Valid @RequestBody sendSimpleMailDto dto) {
+    public R<String> sendSimpleMail(@Valid @RequestBody sendSimpleMailDto dto) {
         mailService.sendSimpleMail(dto);
-        return Result.success("简单邮件发送成功");
+        return R.ok("简单邮件发送成功");
     }
 
     @PostMapping("/sendHtml")
     @Operation(summary = "发送HTML邮件", description = "发送一个HTML格式的邮件")
-    public Result<String> sendHtmlMail(@Valid @RequestBody sendHtmlDto dto) throws MessagingException {
+    public R<String> sendHtmlMail(@Valid @RequestBody sendHtmlDto dto) throws MessagingException {
         mailService.sendHtmlMail(dto);
-        return Result.success("HTML邮件发送成功");
+        return R.ok("HTML邮件发送成功");
     }
 
     @PostMapping("/sendWithAttachment")
     @Operation(summary = "发送带附件的邮件", description = "发送一个带附件的邮件")
-    public Result<String> sendWithAttachment(@RequestParam String to, @RequestParam String subject, @RequestParam String content, @RequestParam MultipartFile file) throws IOException, MessagingException {
+    public R<String> sendWithAttachment(@RequestParam String to, @RequestParam String subject, @RequestParam String content, @RequestParam MultipartFile file) throws IOException, MessagingException {
         // 将上传的文件保存到临时目录
         Path tempFilePath = Path.of(TEMP_DIR, file.getOriginalFilename());
         Files.copy(file.getInputStream(), tempFilePath, StandardCopyOption.REPLACE_EXISTING);
@@ -58,13 +58,13 @@ public class EmailController {
         mailService.sendAttachmentsMail(to, subject, content, tempFilePath.toString());
         // 删除临时文件
         Files.deleteIfExists(tempFilePath);
-        return Result.success("带附件的邮件发送成功");
+        return R.ok("带附件的邮件发送成功");
     }
 
     @PostMapping("/sendEmailCode")
     @Operation(summary = "发送邮件验证码")
-    public Result<String> sendEmailCode(@Valid @RequestBody SendEmailCodeDto dto) throws MessagingException {
+    public R<String> sendEmailCode(@Valid @RequestBody SendEmailCodeDto dto) throws MessagingException {
         emailCodeService.sendEmailCode(dto.getEmail(), dto.getCode());
-        return Result.success("验证码发送成功");
+        return R.ok("验证码发送成功");
     }
 }

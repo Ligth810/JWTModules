@@ -1,14 +1,16 @@
-package com.example.api.service.impl;
+package com.example.api.email.service.impl;
 
 import cn.hutool.core.util.RandomUtil;
-import com.example.api.service.EmailCodeService;
+import com.example.api.email.service.EmailCodeService;
 import com.example.common.email.utils.MailUtils;
+import com.example.common.enums.KeysEnum;
+import com.example.common.file.Constants;
+import com.example.common.redis.utils.RedisUtils;
 import jakarta.annotation.Resource;
 import jakarta.mail.MessagingException;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 @Service
 @Slf4j
@@ -16,11 +18,6 @@ public class EmailCodeServiceImpl implements EmailCodeService {
 
     @Resource
     private MailUtils mailUtil;
-
-    @Resource
-    private RedisTemplate<String, String> redisTemplate;
-
-    private static final String EMAIL_CODE_PREFIX = "email:code:";
 
     @Override
     public void sendEmailCode(String email, String code) throws MessagingException {
@@ -30,8 +27,8 @@ public class EmailCodeServiceImpl implements EmailCodeService {
         }
 
         // 1.保存到Redis
-        String key = EMAIL_CODE_PREFIX + email;
-        redisTemplate.opsForValue().set(key, code, 5, TimeUnit.MINUTES);
+        String key = KeysEnum.REDIS_KEY_PREFIX.getKey() + email;
+        RedisUtils.setCacheObject(key, code, Duration.ofMinutes(Constants.CAPTCHA_EXPIRATION));
 
         // 2. 发送邮件
         log.info("开始发送邮箱验证码到: {}，验证码: {}", email, code);

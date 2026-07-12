@@ -1,4 +1,4 @@
-package com.example.api.service;
+package com.example.api.email.service;
 
 import com.example.common.email.Dto.sendHtmlDto;
 import com.example.common.email.Dto.sendSimpleMailDto;
