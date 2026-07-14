@@ -2,8 +2,10 @@ package com.example.auth.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.auth.Dto.PasswordLoginDto;
+import com.example.auth.Dto.SimpleLoginDto;
 import com.example.auth.service.AuthService;
 import com.example.common.domain.R;
+import com.example.common.enums.KeysEnum;
 import com.example.common.enums.MsgEnum;
 import com.example.common.file.Constants;
 import com.example.common.jwt.JwtUtil;
@@ -82,6 +84,53 @@ public class AuthServiceImpl implements AuthService {
         String jwtToken = JwtUtil.genToken(claims);
 
         // 将token存入Redis，设置过期时间24小时
+        RedisUtils.setCacheObject(jwtToken, jwtToken, Duration.ofHours(Constants.LOGINFAIL_EXPIRATION));
+
+        // 更新最后登录时间
+        user.setLastLoginTime(new Date());
+        userMapper.updateById(user);
+        return R.ok(MsgEnum.LOGIN_SUCCESS.getMsg(),jwtToken);
+    }
+
+    @Override
+    public R<String> simpleLogin(SimpleLoginDto dto) {
+        // 1. 先检查是否被锁定
+        String lockKey = KeysEnum.LOGIN_LOCK_KEY.getKey() + dto.getUsername();
+
+        // 检查用户是否被锁定
+        String lockValue = RedisUtils.getCacheObject(lockKey);
+        if (lockValue != null) {
+            long expireTime = RedisUtils.getTimeToLive(lockKey);
+            return R.fail("账号已被锁定，请在" + expireTime + "秒后重试");
+        }
+
+        // 3. 查询用户
+        QueryWrapper<UserDo> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("username", dto.getUsername());
+        UserDo user = userMapper.selectOne(queryWrapper);
+        if(user == null){
+            return R.fail(MsgEnum.USER_NOT_EXIST.getMsg());
+        }
+        Long disable = user.getDisable();
+        if (disable != 0) {
+            return R.fail("您的账号存在异常，请联系管理员!");
+        }
+        // 4. 验证密码
+        if (!cn.hutool.crypto.digest.BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
+            return LoginUtil.handleFailedLogin(dto.getUsername());
+        }
+
+        // 5. 密码正确，清除错误计数
+        LoginUtil.clearLoginFailureCount(dto.getUsername());
+
+        // 6. 原有的登录成功逻辑
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("id", user.getId());
+        claims.put("userTypeDm", user.getUserTypeDm());
+        claims.put("username", user.getUsername());
+        String jwtToken = JwtUtil.genToken(claims);
+
+        // 将token存入Redis，设置过期时间12小时
         RedisUtils.setCacheObject(jwtToken, jwtToken, Duration.ofHours(Constants.LOGINFAIL_EXPIRATION));
 
         // 更新最后登录时间
