@@ -10,7 +10,7 @@ import com.example.common.jwt.JwtUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.user.mapper.UserMapper;
 import com.example.user.pojo.Do.UserDo;
-import com.example.user.utils.LoginUtil;
+import com.example.auth.utils.LoginUtil;
 import jakarta.annotation.Resource;
 import org.mindrot.jbcrypt.BCrypt;
 import org.springframework.stereotype.Service;
@@ -25,9 +25,6 @@ public class AuthServiceImpl implements AuthService {
 
     @Resource
     private UserMapper userMapper;
-
-    @Resource
-    private LoginUtil loginUtil;
 
     @Override
     public R<String> passwordLogin(PasswordLoginDto dto) {
@@ -68,14 +65,14 @@ public class AuthServiceImpl implements AuthService {
         }
         // 4. 验证密码
         if (!BCrypt.checkpw(dto.getPassword(), user.getPassword())) {
-            return loginUtil.handleFailedLogin(dto.getUsername());
+            return LoginUtil.handleFailedLogin(dto.getUsername());
         }
 //        if (!dto.getPassword().equals(user.getPassword())) {
-//            return loginUtil.handleFailedLogin(dto.getUsername());
+//            return LoginUtil.handleFailedLogin(dto.getUsername());
 //        }
 
         // 5. 密码正确，清除错误计数
-        loginUtil.clearLoginFailureCount(dto.getUsername());
+        LoginUtil.clearLoginFailureCount(dto.getUsername());
 
         // 6. 原有的登录成功逻辑
         Map<String, Object> claims = new HashMap<>();

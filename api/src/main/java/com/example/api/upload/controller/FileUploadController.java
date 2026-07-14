@@ -30,7 +30,7 @@ public class FileUploadController {
         byte[] buffer = new byte[1024 * 1024]; // 1MB缓冲区
 
         // 2. 创建目标文件
-        Path uploadDir = Paths.get("C:/Users/lqw/Desktop/111");
+        Path uploadDir = Paths.get("C:/Users/hjl/Desktop/111");
         if (!Files.exists(uploadDir)) {
             Files.createDirectories(uploadDir);
         }
