@@ -147,7 +147,7 @@ springdoc:
     - group: 'api'
       paths-to-match: '/**'
       packages-to-scan: com.example.api
-    - group: 'auth'
+    - group: 'Auth'
       paths-to-match: '/**'
       packages-to-scan: com.example.auth
     - group: 'user'
