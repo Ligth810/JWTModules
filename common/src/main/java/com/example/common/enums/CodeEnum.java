@@ -2,8 +2,6 @@ package com.example.common.enums;
 
 /**
 * @description 全局统一HTTP响应码
-* @author 方安伦
-* @date 2022/4/29 14:25
  **/
 public enum CodeEnum {
 
