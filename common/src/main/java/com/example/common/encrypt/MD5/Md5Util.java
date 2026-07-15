@@ -1,6 +1,5 @@
 package com.example.common.encrypt.MD5;
 
-
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -69,5 +68,4 @@ public class Md5Util {
         stringbuffer.append(c0);
         stringbuffer.append(c1);
     }
-
 }

@@ -1,10 +1,12 @@
 package com.example.common.encrypt.SM4;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import javax.crypto.*;
+
+import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
-import java.security.*;
+import java.security.SecureRandom;
+import java.security.Security;
 import java.util.Base64;
 
 public class Sm4Utils {

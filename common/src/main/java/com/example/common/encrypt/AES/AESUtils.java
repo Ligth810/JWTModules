@@ -2,8 +2,8 @@ package com.example.common.encrypt.AES;
 
 import org.springframework.beans.factory.annotation.Value;
 import javax.crypto.Cipher;
-import javax.crypto.spec.SecretKeySpec;
 import javax.crypto.spec.IvParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
