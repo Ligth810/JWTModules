@@ -5,23 +5,23 @@ import com.example.common.utils.Threads;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.concurrent.BasicThreadFactory;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.VirtualThreadTaskExecutor;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
+
+import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
  * 线程池配置
- *
- * @author Lion Li
  **/
 @Slf4j
-@AutoConfiguration
+@Configuration
 @EnableConfigurationProperties(ThreadPoolProperties.class)
 public class ThreadPoolConfig {
 
@@ -32,6 +32,9 @@ public class ThreadPoolConfig {
 
     private ScheduledExecutorService scheduledExecutorService;
 
+    /**
+     * 需要在配置文件中开启线程池配置thread-pool.enabled=true
+     */
     @Bean(name = "threadPoolTaskExecutor")
     @ConditionalOnProperty(prefix = "thread-pool", name = "enabled", havingValue = "true")
     public ThreadPoolTaskExecutor threadPoolTaskExecutor(ThreadPoolProperties threadPoolProperties) {
@@ -42,6 +45,30 @@ public class ThreadPoolConfig {
         executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
         executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
         return executor;
+    }
+
+    @Bean(name = "taskExecutor")
+    public Executor taskExecutor(ThreadPoolProperties threadPoolProperties) {
+        if (SpringUtils.isVirtual()) {
+            // 使用虚拟线程
+            VirtualThreadTaskExecutor virtualExecutor = new VirtualThreadTaskExecutor("virtual-task-");
+            log.info("使用虚拟线程池执行异步任务");
+            return virtualExecutor;
+        } else {
+            // 使用平台线程池
+            ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+            executor.setCorePoolSize(core);
+            executor.setMaxPoolSize(core * 2);
+            executor.setQueueCapacity(threadPoolProperties.getQueueCapacity());
+            executor.setKeepAliveSeconds(threadPoolProperties.getKeepAliveSeconds());
+            executor.setThreadNamePrefix("TaskExecutor-");
+            executor.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+            executor.setWaitForTasksToCompleteOnShutdown(true);
+            executor.setAwaitTerminationSeconds(60);
+            executor.initialize();
+            log.info("使用平台线程池执行异步任务");
+            return executor;
+        }
     }
 
     /**

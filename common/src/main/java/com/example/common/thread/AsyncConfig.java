@@ -4,9 +4,10 @@ import cn.hutool.core.util.ArrayUtil;
 import com.example.common.domain.ServiceException;
 import com.example.common.utils.SpringUtils;
 import org.springframework.aop.interceptor.AsyncUncaughtExceptionHandler;
-import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.core.task.VirtualThreadTaskExecutor;
 import org.springframework.scheduling.annotation.AsyncConfigurer;
+
 import java.util.Arrays;
 import java.util.concurrent.Executor;
 
@@ -15,7 +16,7 @@ import java.util.concurrent.Executor;
  * <p>
  * 如果未使用虚拟线程则生效
  */
-@AutoConfiguration
+@Configuration
 public class AsyncConfig implements AsyncConfigurer {
 
     /**
