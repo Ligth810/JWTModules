@@ -100,7 +100,7 @@ public class ServletUtils extends ServletUtil {
         }
     }
 
-    public static String getHeader(javax.servlet.http.HttpServletRequest request, String name) {
+    public static String getHeader(HttpServletRequest request, String name) {
         String value = request.getHeader(name);
         if (StringUtils.isEmpty(value)) {
             return StringUtils.EMPTY;
@@ -108,7 +108,7 @@ public class ServletUtils extends ServletUtil {
         return urlDecode(value);
     }
 
-    public static Map<String, String> getHeaders(javax.servlet.http.HttpServletRequest request) {
+    public static Map<String, String> getHeaders(HttpServletRequest request) {
         Map<String, String> map = new LinkedCaseInsensitiveMap<>();
         Enumeration<String> enumeration = request.getHeaderNames();
         if (enumeration != null) {

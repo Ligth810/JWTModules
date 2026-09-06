@@ -55,6 +55,8 @@ spring:
 #      password:
       # 连接超时时间
       timeout: 10s
+      # 是否开启ssl
+      ssl.enabled: false
       lettuce:
         pool:
           # 连接池最大连接数
