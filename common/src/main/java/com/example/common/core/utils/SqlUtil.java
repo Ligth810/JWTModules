@@ -1,5 +1,7 @@
 package com.example.common.core.utils;
 
+import com.example.common.core.exception.UtilException;
+
 /**
  * sql操作工具类
  *

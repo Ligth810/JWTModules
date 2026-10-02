@@ -2,7 +2,7 @@ package com.example.system.exception;
 
 import cn.hutool.core.util.StrUtil;
 import com.example.common.core.domain.R;
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.enums.CodeEnum;
 import com.example.common.core.enums.MsgEnum;
 import com.example.common.core.utils.JsonUtils;

@@ -1,4 +1,4 @@
-package com.example.common.core.domain;
+package com.example.common.core.exception;
 
 import java.io.Serializable;
 

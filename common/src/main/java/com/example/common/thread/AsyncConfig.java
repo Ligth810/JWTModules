@@ -1,7 +1,7 @@
 package com.example.common.thread;
 
 import cn.hutool.core.util.ArrayUtil;
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.utils.SpringUtils;
 import org.springframework.aop.interceptor.AsyncUncaughtExceptionHandler;
 import org.springframework.context.annotation.Configuration;

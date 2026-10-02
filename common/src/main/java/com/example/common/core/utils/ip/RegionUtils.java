@@ -2,7 +2,7 @@ package com.example.common.core.utils.ip;
 
 import cn.hutool.core.io.resource.NoResourceException;
 import cn.hutool.core.io.resource.ResourceUtil;
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.utils.StringUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.lionsoul.ip2region.xdb.Searcher;

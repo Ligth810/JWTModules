@@ -1,6 +1,6 @@
 package com.example.common.core.utils;
 
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.enums.FormatsType;
 import org.apache.commons.lang3.time.DateFormatUtils;
 import java.lang.management.ManagementFactory;

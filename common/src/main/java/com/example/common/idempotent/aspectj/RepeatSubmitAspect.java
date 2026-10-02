@@ -5,7 +5,7 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.crypto.SecureUtil;
 import com.example.common.core.constant.GlobalConstants;
 import com.example.common.core.domain.R;
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.enums.CodeEnum;
 import com.example.common.idempotent.annotation.RepeatSubmit;
 import com.example.common.redis.utils.RedisUtils;

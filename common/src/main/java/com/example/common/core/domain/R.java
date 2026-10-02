@@ -2,8 +2,9 @@ package com.example.common.core.domain;
 
 import com.example.common.core.enums.CodeEnum;
 import com.example.common.core.enums.MsgEnum;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.core.utils.JsonUtils;
-import com.example.common.core.utils.UtilException;
+import com.example.common.core.exception.UtilException;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.Data;

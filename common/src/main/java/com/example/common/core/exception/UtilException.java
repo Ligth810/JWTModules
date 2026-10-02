@@ -1,4 +1,4 @@
-package com.example.common.core.utils;
+package com.example.common.core.exception;
 
 /**
  * 工具类异常

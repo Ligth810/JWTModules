@@ -1,7 +1,7 @@
 package com.example.common.ratelimiter.aspectj;
 
 import com.example.common.core.constant.GlobalConstants;
-import com.example.common.core.domain.ServiceException;
+import com.example.common.core.exception.ServiceException;
 import com.example.common.ratelimiter.annotation.RateLimiter;
 import com.example.common.ratelimiter.enums.LimitType;
 import com.example.common.redis.utils.RedisUtils;
