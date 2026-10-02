@@ -1,8 +1,8 @@
 package com.example.common.mybatisPlus.handler;
 
 import cn.hutool.http.HttpStatus;
-import com.example.common.domain.R;
-import com.example.common.utils.StringUtils;
+import com.example.common.core.domain.R;
+import com.example.common.core.utils.StringUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.mybatis.spring.MyBatisSystemException;

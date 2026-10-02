@@ -3,8 +3,8 @@ package com.example.common.mybatisPlus.page;
 import cn.hutool.core.util.ObjectUtil;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.example.common.utils.SqlUtil;
-import com.example.common.utils.StringUtils;
+import com.example.common.core.utils.SqlUtil;
+import com.example.common.core.utils.StringUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description="分页查询参数类")

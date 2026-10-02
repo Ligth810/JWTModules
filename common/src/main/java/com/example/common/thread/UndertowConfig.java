@@ -1,6 +1,6 @@
 package com.example.common.thread;
 
-import com.example.common.utils.SpringUtils;
+import com.example.common.core.utils.SpringUtils;
 import io.undertow.server.DefaultByteBufferPool;
 import io.undertow.server.handlers.DisallowedMethodsHandler;
 import io.undertow.util.HttpString;

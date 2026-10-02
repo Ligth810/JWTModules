@@ -1,7 +1,7 @@
 package com.example.api.captcha.service.impl;
 
 import com.example.api.captcha.service.MathCaptchaService;
-import com.example.common.file.Constants;
+import com.example.common.core.constant.Constants;
 import com.example.common.redis.utils.RedisUtils;
 import com.google.code.kaptcha.Producer;
 import jakarta.annotation.Resource;

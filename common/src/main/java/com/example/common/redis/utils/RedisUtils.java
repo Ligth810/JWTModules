@@ -1,6 +1,6 @@
 package com.example.common.redis.utils;
 
-import com.example.common.utils.SpringUtils;
+import com.example.common.core.utils.SpringUtils;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.redisson.api.*;

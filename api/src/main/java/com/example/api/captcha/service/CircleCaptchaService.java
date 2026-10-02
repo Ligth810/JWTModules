@@ -1,6 +1,6 @@
 package com.example.api.captcha.service;
 
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.Map;
 

@@ -1,6 +1,6 @@
 package com.example.common.redis.utils;
 
-import com.example.common.utils.SpringUtils;
+import com.example.common.core.utils.SpringUtils;
 import org.redisson.api.RMap;
 import org.springframework.cache.Cache;
 import org.springframework.cache.CacheManager;

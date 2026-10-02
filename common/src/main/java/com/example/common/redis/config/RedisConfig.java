@@ -4,7 +4,7 @@ import cn.hutool.core.util.ObjectUtil;
 import com.example.common.redis.config.properties.RedissonProperties;
 import com.example.common.redis.handler.KeyPrefixHandler;
 import com.example.common.redis.handler.RedisExceptionHandler;
-import com.example.common.utils.SpringUtils;
+import com.example.common.core.utils.SpringUtils;
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.ObjectMapper;

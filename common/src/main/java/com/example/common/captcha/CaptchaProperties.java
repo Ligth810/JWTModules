@@ -1,7 +1,7 @@
 package com.example.common.captcha;
 
-import com.example.common.enums.CaptchaCategory;
-import com.example.common.enums.CaptchaType;
+import com.example.common.core.enums.CaptchaCategory;
+import com.example.common.core.enums.CaptchaType;
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 

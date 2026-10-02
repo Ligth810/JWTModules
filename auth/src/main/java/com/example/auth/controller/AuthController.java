@@ -4,7 +4,8 @@ import com.example.api.captcha.service.LineCaptchaService;
 import com.example.auth.Dto.PasswordLoginDto;
 import com.example.auth.Dto.SimpleLoginDto;
 import com.example.auth.service.AuthService;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
+import com.example.common.core.utils.jwt.JwtUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
@@ -41,5 +42,18 @@ public class AuthController {
     @Operation(summary = "简单登录")
     public R<String> simpleLogin(@Valid @RequestBody SimpleLoginDto dto) {
         return authService.simpleLogin(dto);
+    }
+
+
+    @PostMapping("/getTokenInfo")
+    @Operation(summary = "根据token获取用户payload信息")
+    public R<String> getTokenInfo(@RequestHeader("Authorization") String token) {
+        return R.ok(JwtUtil.parseToken(token).toString());
+    }
+
+    @PostMapping("/validateToken")
+    @Operation(summary = "验证token")
+    public R<Boolean> validateToken(@RequestHeader("Authorization") String token) {
+        return R.ok(JwtUtil.validateJwtToken(token));
     }
 }

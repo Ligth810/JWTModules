@@ -2,8 +2,7 @@ package com.example.auth.service;
 
 import com.example.auth.Dto.PasswordLoginDto;
 import com.example.auth.Dto.SimpleLoginDto;
-import com.example.common.domain.R;
-import jakarta.servlet.http.HttpServletResponse;
+import com.example.common.core.domain.R;
 
 public interface AuthService {
 

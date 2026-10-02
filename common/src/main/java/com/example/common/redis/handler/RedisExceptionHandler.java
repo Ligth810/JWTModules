@@ -2,7 +2,7 @@ package com.example.common.redis.handler;
 
 import cn.hutool.http.HttpStatus;
 import com.baomidou.lock.exception.LockFailureException;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;

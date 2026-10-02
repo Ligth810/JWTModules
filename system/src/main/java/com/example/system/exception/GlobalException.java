@@ -1,11 +1,11 @@
 package com.example.system.exception;
 
 import cn.hutool.core.util.StrUtil;
-import com.example.common.domain.R;
-import com.example.common.domain.ServiceException;
-import com.example.common.enums.CodeEnum;
-import com.example.common.enums.MsgEnum;
-import com.example.common.utils.JsonUtils;
+import com.example.common.core.domain.R;
+import com.example.common.core.domain.ServiceException;
+import com.example.common.core.enums.CodeEnum;
+import com.example.common.core.enums.MsgEnum;
+import com.example.common.core.utils.JsonUtils;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;

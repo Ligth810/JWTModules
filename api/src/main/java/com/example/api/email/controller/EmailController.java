@@ -2,7 +2,7 @@ package com.example.api.email.controller;
 
 import com.example.api.email.service.EmailCodeService;
 import com.example.api.email.service.EmailService;
-import com.example.common.domain.R;
+import com.example.common.core.domain.R;
 import com.example.common.email.Dto.SendEmailCodeDto;
 import com.example.common.email.Dto.sendHtmlDto;
 import com.example.common.email.Dto.sendSimpleMailDto;

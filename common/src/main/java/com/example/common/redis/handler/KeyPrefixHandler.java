@@ -1,6 +1,6 @@
 package com.example.common.redis.handler;
 
-import com.example.common.utils.StringUtils;
+import com.example.common.core.utils.StringUtils;
 import org.redisson.api.NameMapper;
 
 /**

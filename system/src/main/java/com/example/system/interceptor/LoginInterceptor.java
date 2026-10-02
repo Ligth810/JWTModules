@@ -1,9 +1,9 @@
 package com.example.system.interceptor;
 
-import com.example.common.domain.R;
-import com.example.common.jwt.JwtUtil;
+import com.example.common.core.domain.R;
+import com.example.common.core.utils.jwt.JwtUtil;
 import com.example.common.redis.utils.RedisUtils;
-import com.example.common.utils.ThreadLocalUtil;
+import com.example.common.core.utils.ThreadLocalUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
