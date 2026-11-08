@@ -1,5 +1,6 @@
-package com.example.common.upload;
+package com.example.common.upload.config;
 
+import com.example.common.upload.handler.UploadProgressHandler;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.socket.config.annotation.EnableWebSocket;
 import org.springframework.web.socket.config.annotation.WebSocketConfigurer;

@@ -1,4 +1,4 @@
-package com.example.common.thread;
+package com.example.common.thread.config.properties;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;

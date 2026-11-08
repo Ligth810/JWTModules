@@ -1,4 +1,4 @@
-package com.example.common.upload;
+package com.example.common.upload.handler;
 
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.TextMessage;
@@ -13,7 +13,7 @@ public class UploadProgressHandler extends TextWebSocketHandler {
     private static final Map<String, WebSocketSession> sessions = new ConcurrentHashMap<>();
 
     @Override
-    public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+    public void afterConnectionEstablished(WebSocketSession session) {
         // 从URI路径中提取uploadId
         String uri = session.getUri().getPath();
         String uploadId = extractUploadIdFromUri(uri);
@@ -25,7 +25,7 @@ public class UploadProgressHandler extends TextWebSocketHandler {
     }
 
     @Override
-    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) throws Exception {
+    public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
         // 清理会话
         sessions.values().remove(session);
         System.out.println("WebSocket连接关闭");

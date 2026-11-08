@@ -1,4 +1,4 @@
-package com.example.common.thread;
+package com.example.common.thread.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;

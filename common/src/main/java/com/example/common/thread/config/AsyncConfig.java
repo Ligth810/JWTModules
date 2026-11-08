@@ -1,4 +1,4 @@
-package com.example.common.thread;
+package com.example.common.thread.config;
 
 import cn.hutool.core.util.ArrayUtil;
 import com.example.common.core.exception.ServiceException;

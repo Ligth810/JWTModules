@@ -1,4 +1,4 @@
-package com.example.common.upload;
+package com.example.common.upload.config;
 
 import jakarta.servlet.MultipartConfigElement;
 import org.springframework.boot.web.servlet.MultipartConfigFactory;
