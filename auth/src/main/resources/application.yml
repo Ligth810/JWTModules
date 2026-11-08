@@ -115,7 +115,7 @@ redisson:
   # 单节点配置
   singleServerConfig:
     # 客户端名称 不能用中文
-    clientName: RuoYi-Vue-Plus
+    clientName: JWTModules
     # 最小空闲连接数
     connectionMinimumIdleSize: 8
     # 连接池大小
@@ -162,12 +162,15 @@ springdoc:
     #    - group: 'default'
     #      paths-to-match: '/**'
     #      packages-to-scan: com.example
-    - group: 'api'
-      paths-to-match: '/**'
-      packages-to-scan: com.example.api
     - group: 'Auth'
       paths-to-match: '/**'
       packages-to-scan: com.example.auth
+    - group: 'captcha'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.captcha
+    - group: 'systemApi'
+      paths-to-match: '/**'
+      packages-to-scan: com.example.systemApi
     - group: 'user'
       paths-to-match: '/**'
       packages-to-scan: com.example.user
@@ -180,7 +183,7 @@ knife4j:
 # MyBatis-Plus 配置
 mybatis-plus:
   mapperPackage: com.example.**.mapper
-  mapper-locations: classpath:/mapper/**.xml
+  mapper-locations: classpath*:/mapper/**/*.xml
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用

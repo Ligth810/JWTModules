@@ -9,11 +9,9 @@
     <name>JWTModules</name>
     <description>JWTModules</description>
     <modules>
-        <module>api</module>
         <module>common</module>
         <module>system</module>
         <module>modules</module>
-        <module>modules/user</module>
         <module>auth</module>
     </modules>
 
@@ -228,13 +226,4 @@
             <scope>compile</scope>
         </dependency>
     </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
-    </build>
 </project>

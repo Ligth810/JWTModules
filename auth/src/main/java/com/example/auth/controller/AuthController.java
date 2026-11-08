@@ -1,9 +1,9 @@
 package com.example.auth.controller;
 
-import com.example.api.captcha.service.LineCaptchaService;
 import com.example.auth.Dto.PasswordLoginDto;
 import com.example.auth.Dto.SimpleLoginDto;
 import com.example.auth.service.AuthService;
+import com.example.captcha.service.LineCaptchaService;
 import com.example.common.core.domain.R;
 import com.example.common.core.utils.jwt.JwtUtil;
 import io.swagger.v3.oas.annotations.Operation;

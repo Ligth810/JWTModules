@@ -4,6 +4,7 @@ import cn.hutool.captcha.CaptchaUtil;
 import cn.hutool.captcha.CircleCaptcha;
 import cn.hutool.captcha.LineCaptcha;
 import cn.hutool.captcha.ShearCaptcha;
+import com.example.common.captcha.properties.CaptchaProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -12,8 +13,6 @@ import java.awt.*;
 
 /**
  * 验证码配置
- *
- * @author Lion Li
  */
 @Configuration
 @EnableConfigurationProperties(CaptchaProperties.class)
