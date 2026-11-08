@@ -268,6 +268,9 @@
         </profile>
         <profile>
             <id>prod</id>
+            <!--<activation>-->
+            <!--    <activeByDefault>true</activeByDefault>-->
+            <!--</activation>-->
             <properties>
                 <profiles.active>prod</profiles.active>
                 <logging.level>warn</logging.level>
