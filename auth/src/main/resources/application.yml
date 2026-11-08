@@ -13,6 +13,8 @@ server:
       max: 20000
 
 spring:
+  profiles:
+    active: @profiles.active@
   threads:
     # 开启虚拟线程 仅jdk21可用
     virtual:
