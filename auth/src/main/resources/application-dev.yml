@@ -1,0 +1,56 @@
+server:
+  port: 8085
+
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+    hikari:
+      pool-name: HikariCP
+      maximum-pool-size: 20       # 最大连接数
+      minimum-idle: 5             # 最小空闲连接数
+      connection-timeout: 30000   # 获取连接超时时间（毫秒）
+      idle-timeout: 600000        # 空闲连接最大存活时间（毫秒）
+      max-lifetime: 1800000       # 连接最大生命周期（毫秒）
+      auto-commit: true
+      connection-test-query: SELECT 1
+
+  data:
+    redis:
+      # Redis数据库索引（默认为0）
+      database: 1
+      # Redis服务器地址
+      host: 127.0.0.1
+      # Redis服务器连接端口
+      port: 6379
+      # Redis服务器连接密码（默认为空）
+#      password:
+      # 连接超时时间
+      timeout: 10s
+      # 是否开启ssl
+      ssl.enabled: false
+      lettuce:
+        pool:
+          # 连接池最大连接数
+          max-active: 200
+          # 连接池最大阻塞等待时间（使用负值表示没有限制）
+          max-wait: -1ms
+          # 连接池中的最大空闲连接
+          max-idle: 10
+          # 连接池中的最小空闲连接
+          min-idle: 0
+
+# knife4j的增强配置，不需要增强可以不配
+knife4j:
+  # knife4j的增强配置
+  enable: false
+  # 标识是否生产环境：true-生产环境关闭文档，false-显示文档,一定要先开启knife4j增强才会生效
+  production: false
+
+mybatis-plus:
+  configuration:
+    #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 关闭 SQL日志，使用 p6spy 分析

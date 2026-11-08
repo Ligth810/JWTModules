@@ -1,5 +1,4 @@
 server:
-  port: 8085
   shutdown: graceful
   servlet:
     # 应用的访问路径
@@ -18,46 +17,6 @@ spring:
     # 开启虚拟线程 仅jdk21可用
     virtual:
       enabled: true
-  datasource:
-    type: com.zaxxer.hikari.HikariDataSource
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/bishe?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
-    username: root
-    password: root
-    hikari:
-      pool-name: HikariCP
-      maximum-pool-size: 20       # 最大连接数
-      minimum-idle: 5             # 最小空闲连接数
-      connection-timeout: 30000   # 获取连接超时时间（毫秒）
-      idle-timeout: 600000        # 空闲连接最大存活时间（毫秒）
-      max-lifetime: 1800000       # 连接最大生命周期（毫秒）
-      auto-commit: true
-      connection-test-query: SELECT 1
-
-  data:
-    redis:
-      # Redis数据库索引（默认为0）
-      database: 1
-      # Redis服务器地址
-      host: 127.0.0.1
-      # Redis服务器连接端口
-      port: 6379
-      # Redis服务器连接密码（默认为空）
-#      password:
-      # 连接超时时间
-      timeout: 10s
-      # 是否开启ssl
-      ssl.enabled: false
-      lettuce:
-        pool:
-          # 连接池最大连接数
-          max-active: 200
-          # 连接池最大阻塞等待时间（使用负值表示没有限制）
-          max-wait: -1ms
-          # 连接池中的最大空闲连接
-          max-idle: 10
-          # 连接池中的最小空闲连接
-          min-idle: 0
 
   # 邮件配置
   mail:
@@ -146,7 +105,7 @@ thread-pool:
 
 logging:
   level:
-    com.example.**.mapper: debug
+    com.example.**.mapper: @logging.level@
   file:
     path: logs/
 
@@ -176,7 +135,6 @@ springdoc:
       packages-to-scan: com.example.user
 # knife4j的增强配置，不需要增强可以不配
 knife4j:
-  enable: true
   setting:
     language: zh_cn
 
@@ -186,13 +144,14 @@ mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl  # 开启SQL日志，调试用
   global-config:
     db-config:
-      id-type: auto  # 主键策略
-      logic-delete-field: deleted  # 逻辑删除字段
-      logic-delete-value: 1
-      logic-not-delete-value: 0
+      # 主键策略
+      # AUTO 自增 NONE 空 INPUT 用户输入 ASSIGN_ID 雪花 ASSIGN_UUID 唯一 UUID
+      id-type: auto   # auto不支持String类型
+#      logic-delete-field: deleted  # 逻辑删除字段,默认不开启，否则影响回收站功能
+#      logic-delete-value: 1
+#      logic-not-delete-value: 0
 
 # AES加密配置
 aes:
