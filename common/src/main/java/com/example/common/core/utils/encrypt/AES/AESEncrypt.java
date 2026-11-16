@@ -1,4 +1,4 @@
-package com.example.common.encrypt.AES;
+package com.example.common.core.utils.encrypt.AES;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;

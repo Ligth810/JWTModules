@@ -1,4 +1,4 @@
-package com.example.common.encrypt.RSA;
+package com.example.common.core.utils.encrypt.RSA;
 
 import org.apache.commons.codec.binary.Base64;
 import javax.crypto.Cipher;

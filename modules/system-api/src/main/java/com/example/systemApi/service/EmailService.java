@@ -1,7 +1,7 @@
 package com.example.systemApi.service;
 
-import com.example.systemApi.Dto.sendHtmlDto;
-import com.example.systemApi.Dto.sendSimpleMailDto;
+import com.example.systemApi.dto.sendHtmlDto;
+import com.example.systemApi.dto.sendSimpleMailDto;
 import jakarta.mail.MessagingException;
 
 /**

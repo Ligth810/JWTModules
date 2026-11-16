@@ -1,4 +1,4 @@
-package com.example.user.pojo.Do;
+package com.example.user.pojo.entity;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import io.swagger.v3.oas.annotations.media.Schema;

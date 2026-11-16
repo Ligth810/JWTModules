@@ -1,4 +1,4 @@
-package com.example.common.encrypt.SM2;
+package com.example.common.core.utils.encrypt.SM2;
 
 import org.bouncycastle.asn1.gm.GMNamedCurves;
 import org.bouncycastle.asn1.x9.X9ECParameters;

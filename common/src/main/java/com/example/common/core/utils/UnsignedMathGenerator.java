@@ -8,8 +8,6 @@ import java.io.Serial;
 
 /**
  * 无符号计算生成器
- *
- * @author Lion Li
  */
 public class UnsignedMathGenerator implements CodeGenerator {
 

@@ -1,4 +1,4 @@
-package com.example.common.encrypt.MD5;
+package com.example.common.core.utils.encrypt.MD5;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

@@ -1,4 +1,4 @@
-package com.example.common.encrypt.AES;
+package com.example.common.core.utils.encrypt.AES;
 
 import org.springframework.beans.factory.annotation.Value;
 import javax.crypto.Cipher;

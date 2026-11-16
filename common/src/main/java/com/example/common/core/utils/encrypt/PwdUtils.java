@@ -1,4 +1,4 @@
-package com.example.common.encrypt;
+package com.example.common.core.utils.encrypt;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;

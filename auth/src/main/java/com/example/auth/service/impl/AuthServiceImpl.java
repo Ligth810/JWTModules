@@ -11,7 +11,7 @@ import com.example.common.core.constant.Constants;
 import com.example.common.core.utils.jwt.JwtUtil;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.user.mapper.UserMapper;
-import com.example.user.pojo.Do.UserDo;
+import com.example.user.pojo.entity.UserDo;
 import com.example.auth.utils.LoginUtil;
 import jakarta.annotation.Resource;
 import org.mindrot.jbcrypt.BCrypt;

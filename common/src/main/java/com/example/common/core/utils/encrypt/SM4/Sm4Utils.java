@@ -1,4 +1,4 @@
-package com.example.common.encrypt.SM4;
+package com.example.common.core.utils.encrypt.SM4;
 
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 

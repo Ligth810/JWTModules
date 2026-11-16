@@ -1,4 +1,4 @@
-package com.example.common.encrypt;
+package com.example.common.core.utils.encrypt;
 
 import cn.hutool.core.codec.Base64;
 import cn.hutool.core.util.ArrayUtil;
@@ -15,8 +15,6 @@ import java.util.Map;
 
 /**
  * 安全相关工具类
- *
- * @author 老马
  */
 public class EncryptUtils {
 

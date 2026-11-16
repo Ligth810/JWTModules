@@ -5,8 +5,6 @@ import cn.hutool.core.util.ReUtil;
 
 /**
  * 正则相关工具类
- *
- * @author Feng
  */
 public final class RegexUtils extends ReUtil {
 

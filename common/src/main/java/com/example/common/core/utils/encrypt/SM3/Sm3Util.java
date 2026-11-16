@@ -1,4 +1,4 @@
-package com.example.common.encrypt.SM3;
+package com.example.common.core.utils.encrypt.SM3;
 
 import org.bouncycastle.crypto.digests.SM3Digest;
 import org.bouncycastle.crypto.macs.HMac;
