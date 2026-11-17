@@ -19,13 +19,13 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-        <spring-boot.version>3.5.7</spring-boot.version>
+        <spring-boot.version>3.5.16</spring-boot.version>
         <java.version>21</java.version>
         <redisson.version>3.50.0</redisson.version>
         <lock4j.version>2.2.7</lock4j.version>
         <ip2region.version>2.7.0</ip2region.version>
         <upload-version>1.4</upload-version>
-        <mybatisPlus-version>3.5.5</mybatisPlus-version>
+        <mybatisPlus-version>3.5.18</mybatisPlus-version>
         <oss-version>3.17.4</oss-version>
         <jwt-version>4.4.0</jwt-version>
         <jjwt.version>0.12.3</jjwt.version>
@@ -170,6 +170,12 @@
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+            <version>${mybatisPlus-version}</version>
+        </dependency>
+        <!-- MyBatis Plus JSqlParser 支持 -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
             <version>${mybatisPlus-version}</version>
         </dependency>
         <!-- 阿里云 OSS -->

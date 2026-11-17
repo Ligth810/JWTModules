@@ -1,6 +1,14 @@
+<div align="center">
+
 # JWTModules 后端脚手架
 
 一个基于 **Spring Boot 3.x** + **JWT** 认证的模块化企业级后端脚手架，集成了开发中常用的工具库和业务组件，开箱即用。
+
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen)](https://spring.io/projects/spring-boot)
+[![JDK](https://img.shields.io/badge/JDK-21-blue)](https://www.oracle.com/java/technologies/downloads/)
+[![MyBatis-Plus](https://img.shields.io/badge/MyBatis--Plus-3.5.18-cyan)](https://baomidou.com)
+
+</div>
 
 ---
 
@@ -23,22 +31,22 @@
 
 ## 🏗️ 技术栈
 
-| 分类 | 技术 | 版本 |
-|------|------|------|
-| 基础框架 | Spring Boot | 3.5.7 |
-| JDK | Java | 21+ |
-| 数据库 | MySQL | 8.x |
-| ORM | MyBatis Plus | 3.5.5 |
-| 缓存 | Redis + Redisson | 3.50.0 |
-| 认证 | JWT (java-jwt) | 4.4.0 |
-| 分布式锁 | lock4j | 2.2.7 |
+| 分类 | 技术 | 版本             |
+|------|------|----------------|
+| 基础框架 | Spring Boot | 3.5.16         |
+| JDK | Java | 21+            |
+| 数据库 | MySQL | 8.x            |
+| ORM | MyBatis Plus | 3.5.5          |
+| 缓存 | Redis + Redisson | 3.50.0         |
+| 认证 | JWT (java-jwt) | 4.4.0          |
+| 分布式锁 | lock4j | 2.2.7          |
 | API文档 | Knife4j + SpringDoc | 4.4.0 / 2.8.13 |
-| 工具集 | Hutool | 5.8.38 |
-| 加密 | BouncyCastle (国密) | 1.78.1 |
-| Excel | EasyExcel | 3.3.4 |
-| IP解析 | ip2region | 2.7.0 |
-| 验证码 | Kaptcha | 2.3.2 |
-| 模板引擎 | Freemarker + Velocity | - |
+| 工具集 | Hutool | 5.8.38         |
+| 加密 | BouncyCastle (国密) | 1.78.1         |
+| Excel | EasyExcel | 3.3.4          |
+| IP解析 | ip2region | 2.7.0          |
+| 验证码 | Kaptcha | 2.3.2          |
+| 模板引擎 | Freemarker + Velocity | -              |
 
 ---
 
@@ -236,7 +244,9 @@ LoginInterceptor 拦截 → Redis校验Token有效性 → JWT解析 → ThreadLo
 ```java
 @RateLimiter(count = 10, time = 60, limitType = LimitType.IP)
 @GetMapping("/test")
-public R<?> test() { ... }
+public R<?> test() {
+    return R.ok("测试成功");
+}
 ```
 
 ### 2. 防重复提交 `@RepeatSubmit`
@@ -244,7 +254,9 @@ public R<?> test() { ... }
 ```java
 @RepeatSubmit(interval = 5000) // 5秒内禁止重复提交
 @PostMapping("/submit")
-public R<?> submit() { ... }
+public R<?> submit() {
+    return R.ok("提交成功");
+}
 ```
 
 ### 3. 统一响应 `R<T>`
