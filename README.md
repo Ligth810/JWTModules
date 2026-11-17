@@ -2,7 +2,7 @@
 
 # JWTModules 后端脚手架
 
-一个基于 **Spring Boot 3.x** + **JWT** 认证的模块化企业级后端脚手架，集成了开发中常用的工具库和业务组件，开箱即用。
+一个基于 **Spring Boot 3.5.16** + **JWT** 认证的模块化后端脚手架，集成了开发中常用的工具库和业务组件，开箱即用。
 
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-brightgreen)](https://spring.io/projects/spring-boot)
 [![JDK](https://img.shields.io/badge/JDK-21-blue)](https://www.oracle.com/java/technologies/downloads/)
