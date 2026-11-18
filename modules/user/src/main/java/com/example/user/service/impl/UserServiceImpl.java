@@ -1,17 +1,20 @@
 package com.example.user.service.impl;
 
 import cn.hutool.crypto.digest.BCrypt;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.common.core.domain.R;
+import com.example.common.core.utils.DateUtils;
 import com.example.common.redis.utils.RedisUtils;
 import com.example.user.mapper.UserMapper;
+import com.example.user.mapper.UserTypeMapper;
 import com.example.user.pojo.entity.UserDo;
 import com.example.common.core.enums.MsgEnum;
 import com.example.common.mybatisPlus.page.PageParam;
 import com.example.common.core.utils.ThreadLocalUtil;
 import com.example.user.pojo.dto.user.RegisterDto;
 import com.example.user.pojo.dto.user.UpdatePasswordDto;
+import com.example.user.pojo.entity.UserTypeDo;
 import com.example.user.service.UserService;
 import jakarta.annotation.Resource;
 import org.springframework.beans.BeanUtils;
@@ -27,6 +30,9 @@ public class UserServiceImpl implements UserService {
     @Resource
     private UserMapper userMapper;
 
+    @Resource
+    private UserTypeMapper userTypeMapper;
+
     @Override
     public R<String> register(RegisterDto dto) {
         // 验证密码是否一致
@@ -34,18 +40,23 @@ public class UserServiceImpl implements UserService {
             return R.fail("两次输入的密码不一致");
         }
         // 检查用户名是否已存在
-        UserDo user = userMapper.selectOne(new QueryWrapper<UserDo>().eq("username", dto.getUsername()));
+        UserDo user = userMapper.selectOne(new LambdaQueryWrapper<UserDo>().eq(UserDo::getUsername, dto.getUsername()));
         if (user != null) {
             return R.fail(MsgEnum.USER_EXIST.getMsg());
         }
+        Long userTypeDm = 1L;
+        UserTypeDo userType= userTypeMapper.selectById(userTypeDm);
         user = new UserDo();
         Date now = new Date();
         BeanUtils.copyProperties(dto, user);
-        String uuid = UUID.randomUUID().toString();
-        user.setId(uuid);
+        user.setUserTypeName(userType.getTypeName());
+        user.setUsername(dto.getUsername());
+        user.setName("用户"+ DateUtils.dateTimeNow());
         user.setPassword(BCrypt.hashpw(dto.getPassword(), BCrypt.gensalt()));
+        user.setSex(2L);
         user.setCreateTime(now);
         user.setUpdateTime(now);
+        user.setUserTypeDm(userTypeDm);
         userMapper.insert(user);
         return R.ok(MsgEnum.REGISTER_SUCCESS.getMsg());
     }
