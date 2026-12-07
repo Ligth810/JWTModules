@@ -1,7 +1,7 @@
 package com.example.auth.service;
 
-import com.example.auth.Dto.PasswordLoginDto;
-import com.example.auth.Dto.SimpleLoginDto;
+import com.example.auth.dto.PasswordLoginDto;
+import com.example.auth.dto.SimpleLoginDto;
 import com.example.common.core.domain.R;
 
 public interface AuthService {

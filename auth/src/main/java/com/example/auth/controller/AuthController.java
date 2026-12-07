@@ -1,7 +1,7 @@
 package com.example.auth.controller;
 
-import com.example.auth.Dto.PasswordLoginDto;
-import com.example.auth.Dto.SimpleLoginDto;
+import com.example.auth.dto.PasswordLoginDto;
+import com.example.auth.dto.SimpleLoginDto;
 import com.example.auth.service.AuthService;
 import com.example.captcha.service.LineCaptchaService;
 import com.example.common.core.domain.R;
