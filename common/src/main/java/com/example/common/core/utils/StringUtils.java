@@ -1,23 +1,33 @@
 package com.example.common.core.utils;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.convert.Convert;
 import cn.hutool.core.lang.Validator;
 import cn.hutool.core.util.StrUtil;
+import org.apache.commons.lang3.Strings;
 import org.springframework.util.AntPathMatcher;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+
+import java.nio.charset.Charset;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * 字符串工具类
- *
  */
 public class StringUtils extends org.apache.commons.lang3.StringUtils {
 
-    public static final String SEPARATOR = ",";
+	public static final String SEPARATOR = ",";
 
-	public StringUtils(){}
+	public static final String SLASH = "/";
+
+	public static final String COLON = ":";
+
+	private static final AntPathMatcher ANT_PATH_MATCHER = new AntPathMatcher();
+
+	@Deprecated
+	private StringUtils() {
+	}
 
 	/**
 	 * 获取参数不为空值
@@ -85,7 +95,7 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
 	 * 如果想输出 {} 使用 \\转义 { 即可，如果想输出 {} 之前的 \ 使用双转义符 \\\\ 即可<br>
 	 * 例：<br>
 	 * 通常使用：format("this is {} for {}", "a", "b") -> this is a for b<br>
-	 * 转义{}： format("this is \\{} for {}", "a", "b") -> this is \{} for a<br>
+	 * 转义{}： format("this is \\{} for {}", "a", "b") -> this is {} for a<br>
 	 * 转义\： format("this is \\\\{} for {}", "a", "b") -> this is \a for b<br>
 	 *
 	 * @param template 文本模板，被替换的部分用 {} 表示
@@ -223,49 +233,341 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils {
 	 *
 	 * @param pattern 匹配规则
 	 * @param url     需要匹配的url
-	 * @return
 	 */
 	public static boolean isMatch(String pattern, String url) {
-		AntPathMatcher matcher = new AntPathMatcher();
-		return matcher.match(pattern, url);
+		return ANT_PATH_MATCHER.match(pattern, url);
 	}
 
-    /**
-     * 数字左边补齐0，使之达到指定长度。注意，如果数字转换为字符串后，长度大于size，则只保留 最后size个字符。
-     *
-     * @param num 数字对象
-     * @param size 字符串指定长度
-     * @return 返回数字的字符串格式，该字符串为指定长度。
-     */
-    public static final String padl(final Number num, final int size) {
-        return padl(num.toString(), size, '0');
-    }
+	/**
+	 * 数字左边补齐0，使之达到指定长度。注意，如果数字转换为字符串后，长度大于size，则只保留 最后size个字符。
+	 *
+	 * @param num  数字对象
+	 * @param size 字符串指定长度
+	 * @return 返回数字的字符串格式，该字符串为指定长度。
+	 */
+	public static String padl(final Number num, final int size) {
+		return padl(num.toString(), size, '0');
+	}
 
-    /**
-     * 字符串左补齐。如果原始字符串s长度大于size，则只保留最后size个字符。
-     *
-     * @param s 原始字符串
-     * @param size 字符串指定长度
-     * @param c 用于补齐的字符
-     * @return 返回指定长度的字符串，由原字符串左补齐或截取得到。
-     */
-    public static final String padl(final String s, final int size, final char c) {
-        final StringBuilder sb = new StringBuilder(size);
-        if (s != null) {
-            final int len = s.length();
-            if (s.length() <= size) {
-                for (int i = size - len; i > 0; i--) {
-                    sb.append(c);
-                }
-                sb.append(s);
-            } else {
-                return s.substring(len - size, len);
-            }
-        } else {
-            for (int i = size; i > 0; i--) {
-                sb.append(c);
-            }
-        }
-        return sb.toString();
-    }
+	/**
+	 * 字符串左补齐。如果原始字符串s长度大于size，则只保留最后size个字符。
+	 *
+	 * @param s    原始字符串
+	 * @param size 字符串指定长度
+	 * @param c    用于补齐的字符
+	 * @return 返回指定长度的字符串，由原字符串左补齐或截取得到。
+	 */
+	public static String padl(final String s, final int size, final char c) {
+		final StringBuilder sb = new StringBuilder(size);
+		if (s != null) {
+			final int len = s.length();
+			if (s.length() <= size) {
+				sb.append(Convert.toStr(c).repeat(size - len));
+				sb.append(s);
+			} else {
+				return s.substring(len - size, len);
+			}
+		} else {
+			sb.append(Convert.toStr(c).repeat(Math.max(0, size)));
+		}
+		return sb.toString();
+	}
+
+	/**
+	 * 切分字符串(分隔符默认逗号)
+	 *
+	 * @param str 被切分的字符串
+	 * @return 分割后的数据列表
+	 */
+	public static List<String> splitList(String str) {
+		return splitTo(str, Convert::toStr);
+	}
+
+	/**
+	 * 切分字符串
+	 *
+	 * @param str       被切分的字符串
+	 * @param separator 分隔符
+	 * @return 分割后的数据列表
+	 */
+	public static List<String> splitList(String str, String separator) {
+		return splitTo(str, separator, Convert::toStr);
+	}
+
+	/**
+	 * 切分字符串自定义转换(分隔符默认逗号)
+	 *
+	 * @param str    被切分的字符串
+	 * @param mapper 自定义转换
+	 * @return 分割后的数据列表
+	 */
+	public static <T> List<T> splitTo(String str, Function<? super Object, T> mapper) {
+		return splitTo(str, SEPARATOR, mapper);
+	}
+
+	/**
+	 * 切分字符串自定义转换
+	 *
+	 * @param str       被切分的字符串
+	 * @param separator 分隔符
+	 * @param mapper    自定义转换
+	 * @return 分割后的数据列表
+	 */
+	public static <T> List<T> splitTo(String str, String separator, Function<? super Object, T> mapper) {
+		if (isBlank(str)) {
+			return new ArrayList<>(0);
+		}
+		return StrUtil.split(str, separator)
+				.stream()
+				.filter(Objects::nonNull)
+				.map(mapper)
+				.filter(Objects::nonNull)
+				.collect(Collectors.toList());
+	}
+
+	/**
+	 * 不区分大小写检查 CharSequence 是否以指定的前缀开头。
+	 *
+	 * @param str     要检查的 CharSequence 可能为 null
+	 * @param prefixs 要查找的前缀可能为 null
+	 * @return 是否包含
+	 */
+	public static boolean startWithAnyIgnoreCase(CharSequence str, CharSequence... prefixs) {
+		// 判断是否是以指定字符串开头
+		for (CharSequence prefix : prefixs) {
+			if (Strings.CI.startsWith(str, prefix)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * 将字符串从源字符集转换为目标字符集
+	 *
+	 * @param input       原始字符串
+	 * @param fromCharset 源字符集
+	 * @param toCharset   目标字符集
+	 * @return 转换后的字符串
+	 */
+	public static String convert(String input, Charset fromCharset, Charset toCharset) {
+		if (isBlank(input)) {
+			return input;
+		}
+		try {
+			// 从源字符集获取字节
+			byte[] bytes = input.getBytes(fromCharset);
+			// 使用目标字符集解码
+			return new String(bytes, toCharset);
+		} catch (Exception e) {
+			return input;
+		}
+	}
+
+	/**
+	 * 将可迭代对象中的元素使用逗号拼接成字符串
+	 *
+	 * @param iterable 可迭代对象，如 List、Set 等
+	 * @return 拼接后的字符串
+	 */
+	public static String joinComma(Iterable<?> iterable) {
+		return StringUtils.join(iterable, SEPARATOR);
+	}
+
+	/**
+	 * 将数组中的元素使用逗号拼接成字符串
+	 *
+	 * @param array 任意类型的数组
+	 * @return 拼接后的字符串
+	 */
+	public static String joinComma(Object[] array) {
+		return StringUtils.join(array, SEPARATOR);
+	}
+
+	/**
+	 * 判断两个字符串是否相等
+	 *
+	 * @param cs1 字符串1
+	 * @param cs2 字符串2
+	 * @return 是否相等
+	 */
+	public static boolean equals(final CharSequence cs1, final CharSequence cs2) {
+		return Strings.CS.equals(cs1, cs2);
+	}
+
+	/**
+	 * 判断字符串是否在指定的字符串列表中
+	 *
+	 * @param string        字符串
+	 * @param searchStrings 字符串列表
+	 * @return 是否在列表中
+	 */
+	public static boolean equalsAny(final CharSequence string, final CharSequence... searchStrings) {
+		return Strings.CS.equalsAny(string, searchStrings);
+	}
+
+	/**
+	 * 忽略大小写判断字符串是否在指定的字符串列表中
+	 *
+	 * @param string        字符串
+	 * @param searchStrings 字符串列表
+	 * @return 是否在列表中
+	 */
+	public static boolean equalsAnyIgnoreCase(final CharSequence string, final CharSequence... searchStrings) {
+		return Strings.CI.equalsAny(string, searchStrings);
+	}
+
+	/**
+	 * 忽略大小写判断两个字符串是否相等
+	 *
+	 * @param cs1 字符串1
+	 * @param cs2 字符串2
+	 * @return 是否相等
+	 */
+	public static boolean equalsIgnoreCase(final CharSequence cs1, final CharSequence cs2) {
+		return Strings.CI.equals(cs1, cs2);
+	}
+
+	/**
+	 * 检查指定的字符序列中是否包含另一个字符序列。
+	 *
+	 * @param seq       要检查的字符序列，不能为null
+	 * @param searchSeq 要搜索的字符序列，不能为null
+	 * @return 如果seq中包含searchSeq，则返回true；否则返回false
+	 */
+	public static boolean contains(final CharSequence seq, final CharSequence searchSeq) {
+		return Strings.CS.contains(seq, searchSeq);
+	}
+
+	/**
+	 * 忽略大小写检查指定字符序列中是否包含另一个字符序列。
+	 *
+	 * @param seq       要检查的字符序列
+	 * @param searchSeq 要搜索的字符序列
+	 * @return 如果包含则返回 true，否则返回 false
+	 */
+	public static boolean containsIgnoreCase(final CharSequence seq, final CharSequence searchSeq) {
+		return Strings.CI.contains(seq, searchSeq);
+	}
+
+	/**
+	 * 检查 CharSequence 是否以指定前缀开头。
+	 *
+	 * @param str    要检查的字符序列
+	 * @param prefix 要查找的前缀
+	 * @return 如果以指定前缀开头则返回 true，否则返回 false
+	 */
+	public static boolean startsWith(final CharSequence str, final CharSequence prefix) {
+		return Strings.CS.startsWith(str, prefix);
+	}
+
+	/**
+	 * 忽略大小写检查 CharSequence 是否以指定前缀开头。
+	 *
+	 * @param str    要检查的字符序列
+	 * @param prefix 要查找的前缀
+	 * @return 如果以指定前缀开头则返回 true，否则返回 false
+	 */
+	public static boolean startsWithIgnoreCase(final CharSequence str, final CharSequence prefix) {
+		return Strings.CI.startsWith(str, prefix);
+	}
+
+	/**
+	 * 忽略大小写检查 CharSequence 是否以指定后缀结尾。
+	 *
+	 * @param str    要检查的字符序列
+	 * @param suffix 要查找的后缀
+	 * @return 如果以指定后缀结尾则返回 true，否则返回 false
+	 */
+	public static boolean endsWithIgnoreCase(final CharSequence str, final CharSequence suffix) {
+		return Strings.CI.endsWith(str, suffix);
+	}
+
+	/**
+	 * 返回指定字符序列首次出现的位置。
+	 *
+	 * @param seq       源字符序列
+	 * @param searchSeq 待查找字符序列
+	 * @return 首次出现的位置，不存在时返回 -1
+	 */
+	public static int indexOf(final CharSequence seq, final CharSequence searchSeq) {
+		if (seq == null || searchSeq == null) {
+			return -1;
+		}
+		return seq.toString().indexOf(searchSeq.toString());
+	}
+
+	/**
+	 * 移除字符串中的指定字符序列。
+	 *
+	 * @param str    要处理的字符串，不能为null
+	 * @param remove 要移除的字符序列，不能为null
+	 * @return 处理后的字符串
+	 */
+	public static String remove(final String str, final String remove) {
+		return Strings.CS.remove(str, remove);
+	}
+
+	/**
+	 * 如果字符串以指定前缀开头，则移除该前缀。
+	 *
+	 * @param str    要处理的字符串
+	 * @param remove 要移除的前缀
+	 * @return 处理后的字符串
+	 */
+	public static String removeStart(final String str, final String remove) {
+		if (isEmpty(str) || isEmpty(remove)) {
+			return str;
+		}
+		return startsWith(str, remove) ? str.substring(remove.length()) : str;
+	}
+
+	/**
+	 * 替换字符串中的目标子串。
+	 *
+	 * @param text         原始字符串
+	 * @param searchString 需要替换的子串
+	 * @param replacement  替换后的子串
+	 * @return 替换后的字符串
+	 */
+	public static String replace(final String text, final String searchString, final String replacement) {
+		if (text == null || isEmpty(searchString) || replacement == null) {
+			return text;
+		}
+		return text.replace(searchString, replacement);
+	}
+
+
+	/**
+	 * 检查字符串是否包含任意一个指定的字符序列
+	 *
+	 * @param cs                  要检查的字符串
+	 * @param searchCharSequences 需要查找的字符序列数组
+	 * @return 如果包含任意一个字符序列返回 true，否则返回 false
+	 */
+	public static boolean containsAny(final CharSequence cs, final CharSequence... searchCharSequences) {
+		return Strings.CS.containsAny(cs, searchCharSequences);
+	}
+
+	/**
+	 * 将一个字符串替换为较大字符串内的另一个字符串，一次
+	 */
+	public static String replaceOnce(final String text, final String searchString, final String replacement) {
+		return Strings.CS.replaceOnce(text, searchString, replacement);
+	}
+
+	/**
+	 * 测试 CharSequence 是否以所提供的任何后缀结尾。
+	 */
+	public static boolean endsWithAny(final CharSequence sequence, final CharSequence... searchStrings) {
+		return Strings.CS.endsWithAny(sequence, searchStrings);
+	}
+
+	/**
+	 * 测试 CharSequence 是否以指定的后缀结尾。
+	 */
+	public static boolean endsWith(final CharSequence str, final CharSequence suffix) {
+		return Strings.CS.endsWith(str, suffix);
+	}
+
 }
