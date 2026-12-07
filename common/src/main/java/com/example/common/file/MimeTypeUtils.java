@@ -1,5 +1,7 @@
 package com.example.common.file;
 
+import org.apache.commons.lang3.StringUtils;
+
 /**
  * 媒体类型工具类
  *
@@ -16,6 +18,9 @@ public class MimeTypeUtils {
     public static final String IMAGE_GIF = "image/gif";
 
     public static final String[] IMAGE_EXTENSION = { "bmp", "gif", "jpg", "jpeg", "png" };
+
+    // 头像/图片上传白名单
+    public static final String[] IMAGE_UPLOAD_EXTENSION = { "jpg", "jpeg", "png", "webp" };
 
     public static final String[] FLASH_EXTENSION = { "swf", "flv" };
 
@@ -68,5 +73,29 @@ public class MimeTypeUtils {
             default:
                 return "";
         }
+    }
+
+    /**
+     * 校验文件后缀是否在白名单内（忽略大小写）
+     *
+     * @param extension         文件后缀（不含"."）
+     * @param allowedExtensions 允许的后缀白名单
+     * @return true 在白名单内
+     */
+    public static boolean isAllowedExtension(String extension, String[] allowedExtensions)
+    {
+        if (StringUtils.isEmpty(extension))
+        {
+            return false;
+        }
+        String lowerExt = extension.toLowerCase();
+        for (String allowed : allowedExtensions)
+        {
+            if (allowed.equalsIgnoreCase(lowerExt))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }
