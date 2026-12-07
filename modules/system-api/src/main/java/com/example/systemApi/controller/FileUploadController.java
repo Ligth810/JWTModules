@@ -1,9 +1,9 @@
 package com.example.systemApi.controller;
 
+import com.example.common.core.domain.R;
 import com.example.common.upload.handler.UploadProgressHandler;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
@@ -21,7 +21,7 @@ public class FileUploadController {
 
     @PostMapping("/upload")
     @Operation(summary = "上传文件")
-    public ResponseEntity<String> uploadFile(
+    public R<String> uploadFile(
             @RequestParam("file") MultipartFile file,
             @RequestHeader("Upload-ID") String uploadId) throws IOException {
 
@@ -51,6 +51,6 @@ public class FileUploadController {
                 UploadProgressHandler.sendProgress(uploadId, progress);
             }
         }
-        return ResponseEntity.ok("上传完成");
+        return R.ok("上传完成");
     }
 }
