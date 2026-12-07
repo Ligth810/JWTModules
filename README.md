@@ -18,7 +18,7 @@
 - 🧩 **多模块架构**：分层解耦，公共组件独立封装，业务模块按需引入
 - 🛡️ **多种加密算法**：AES/RSA/MD5 + 国密SM2/SM3/SM4全栈支持
 - 🎯 **验证码体系**：线段/圆圈/扭曲干扰 + 数学计算多种验证码
-- 📧 **邮件服务**：普通文本/HTML模板/带附件 + 邮件验证码
+- 📧 **邮件服务**：Spring Mail整合 + 重试机制，支持普通文本/HTML模板/带附件 + 邮件验证码
 - 📁 **文件上传**：带WebSocket实时进度推送
 - ⚡ **分布式能力**：Redisson分布式锁、接口限流、幂等性防重复提交
 - 📊 **数据持久层**：MyBatis Plus增强 + 逻辑删除 + 分页插件
@@ -36,10 +36,11 @@
 | 基础框架 | Spring Boot | 3.5.16         |
 | JDK | Java | 21+            |
 | 数据库 | MySQL | 8.x            |
-| ORM | MyBatis Plus | 3.5.5          |
+| ORM | MyBatis Plus | 3.5.18         |
 | 缓存 | Redis + Redisson | 3.50.0         |
-| 认证 | JWT (java-jwt) | 4.4.0          |
+| 认证 | JWT (java-jwt + JJWT) | 4.4.0 / 0.12.3 |
 | 分布式锁 | lock4j | 2.2.7          |
+| 邮件服务 | Spring Boot Mail + Spring Retry | -              |
 | API文档 | Knife4j + SpringDoc | 4.4.0 / 2.8.13 |
 | 工具集 | Hutool | 5.8.38         |
 | 加密 | BouncyCastle (国密) | 1.78.1         |
@@ -56,44 +57,31 @@
 JWTModules/
 ├── common/              # 【公共模块】核心工具与配置
 │   ├── captcha/         # 验证码配置
-│   ├── constant/        # 全局常量
-│   ├── domain/          # 统一响应 R / 业务异常
-│   ├── email/           # 邮件配置与工具
-│   ├── encrypt/         # 加密算法（AES/RSA/MD5/SM2/SM3/SM4）
-│   ├── enums/           # 枚举定义
+│   ├── core/            # 核心：domain响应体/enums枚举/exception异常/utils工具集
 │   ├── file/            # 文件处理
 │   ├── idempotent/      # 幂等性防重（@RepeatSubmit）
-│   ├── jwt/             # JWT工具类
 │   ├── knife4j/         # API文档配置
+│   ├── mail/            # 邮件配置与工具（Spring Mail整合 + 重试机制）
 │   ├── mybatisPlus/     # MP配置与增强Mapper
 │   ├── ratelimiter/     # 接口限流（@RateLimiter）
 │   ├── redis/           # Redis/Redisson配置与工具
 │   ├── thread/          # 线程池/异步配置
-│   ├── upload/          # 文件上传 + WebSocket进度
-│   └── utils/           # 通用工具类集合
+│   └── upload/          # 文件上传 + WebSocket进度
 │
 ├── system/              # 【系统模块】Web层配置
 │   ├── config/          # WebConfig（拦截器注册）
 │   ├── interceptor/     # LoginInterceptor（JWT登录拦截）
 │   └── exception/       # GlobalException（全局异常处理）
 │
-├── api/                 # 【API模块】公共业务服务
-│   ├── captcha/         # 验证码接口（5种类型）
-│   ├── email/           # 邮件接口（简单/HTML/附件/验证码）
-│   └── upload/          # 文件上传接口
-│
 ├── modules/             # 【业务模块聚合】
-│   └── user/            # 用户模块
-│       ├── controller/  # 用户接口：注册/登出/信息/改密/导出
-│       ├── service/     # 用户业务逻辑
-│       ├── mapper/      # MyBatis Mapper
-│       └── pojo/        # Do/Dto实体
+│   ├── captcha/         # 验证码模块（5种类型：通用/线段/圆圈/扭曲/数学）
+│   ├── system-api/      # 系统API模块：邮件接口 + 文件上传接口
+│   └── user/            # 用户模块（注册/登出/信息/改密/导出）
 │
 └── auth/                # 【启动模块】认证入口 & 启动类
     ├── controller/      # AuthController：登录/验证码
     ├── service/         # 认证业务逻辑
-    ├── Dto/             # 登录DTO
-    ├── utils/           # 登录工具
+    ├── dto/             # 登录DTO
     └── AuthApplication  # Spring Boot启动类
 ```
 
@@ -115,7 +103,7 @@ git clone <repository-url>
 cd JWTModules
 ```
 
-### 2. 配置数据库与Redis
+### 2. 配置数据库、Redis 与邮件
 
 修改 `auth/src/main/resources/application.yml`：
 
@@ -129,12 +117,18 @@ spring:
     redis:
       host: 127.0.0.1
       port: 6379
-# 邮件配置（可选）
-spring:
+  # 邮件配置
   mail:
+    enabled: true
     host: smtp.qq.com
+    port: 465
+    auth: true
+    protocol: smtp
+    ssl-enable: true
+    from: your_email@qq.com
     username: your_email@qq.com
     password: your_auth_code
+    default-encoding: utf-8
 ```
 
 ### 3. 编译与启动

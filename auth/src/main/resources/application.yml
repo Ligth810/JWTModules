@@ -15,6 +15,8 @@ server:
 spring:
   profiles:
     active: @profiles.active@
+  config:
+    import: optional:file:.env[.properties]
   threads:
     # 开启虚拟线程 仅jdk21可用
     virtual:
@@ -32,11 +34,11 @@ spring:
     # 发送协议
     protocol: smtp
     # 发送方，遵循RFC-822标准
-    from: 3398000671@qq.com
+    from: ${MAIL_USERNAME}
     # 发送方的邮箱地址
-    username: 3398000671@qq.com
+    username: ${MAIL_USERNAME}
     # 授权码 (非邮箱密码)
-    password: rkxkrkqiuexmchie
+    password: ${MAIL_PASSWORD}
     # 启用自定义邮件配置
     enabled: true
     # 使用 SSL安全连接
