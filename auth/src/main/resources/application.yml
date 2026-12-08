@@ -157,14 +157,6 @@ mybatis-plus:
 #      logic-delete-value: 1
 #      logic-not-delete-value: 0
 
-# AES加密配置
-aes:
-  encryption:
-    # 16字节密钥（128位）
-    key: "7H#k9mN!pQrS2tUv"
-    # 16字节IV（初始化向量）
-    iv: "!@#$%^&*()_+=-~`"
-
 captcha:
   # 是否启用验证码校验
   enable: true
